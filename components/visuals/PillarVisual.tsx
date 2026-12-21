@@ -20,7 +20,7 @@ export default function PillarVisual({ slug, className = "" }: { slug: PillarSlu
 function Automation() {
   const box = "fill-navy-800 stroke-white/20";
   return (
-    <g fontFamily="inherit" fontSize="9" fill="#c5cfe0">
+    <g fontFamily="inherit" fontSize="10.5" fill="#c5cfe0">
       <g strokeWidth="1">
         <rect x="18" y="72" width="62" height="36" rx="8" className={box} />
         <rect x="129" y="62" width="62" height="56" rx="12" fill="#3b64ff" fillOpacity="0.18" stroke="#5f85ff" />
@@ -37,7 +37,7 @@ function Automation() {
       <circle cx="104" cy="90" r="3" fill="#8eabff" />
       <text x="49" y="93" textAnchor="middle">Trigger</text>
       <text x="160" y="87" textAnchor="middle" fill="#fff" fontWeight="600">AI agent</text>
-      <text x="160" y="100" textAnchor="middle" fontSize="8">decides & acts</text>
+      <text x="160" y="100" textAnchor="middle" fontSize="9">decides & acts</text>
       <text x="271" y="49" textAnchor="middle">CRM</text>
       <text x="271" y="93" textAnchor="middle">Support</text>
       <text x="271" y="137" textAnchor="middle">Reports</text>
@@ -75,7 +75,7 @@ function B2B() {
     { w: 104, label: "Revenue" },
   ];
   return (
-    <g fontSize="9" fontFamily="inherit">
+    <g fontSize="10.5" fontFamily="inherit">
       {stages.map((s, i) => (
         <g key={s.label}>
           <rect

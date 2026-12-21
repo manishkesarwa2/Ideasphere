@@ -33,7 +33,7 @@ export default function IndustriesPage() {
       </PageHero>
 
       <nav aria-label="Industries on this page" className="sticky top-[72px] z-30 border-b border-navy-100 bg-white/95 backdrop-blur">
-        <ul className="container-site flex gap-1 overflow-x-auto py-3 text-sm">
+        <ul className="container-site flex gap-1 overflow-x-auto py-3 text-sm [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none] md:[mask-image:none]">
           {industries.map((ind) => (
             <li key={ind.id} className="shrink-0">
               <a href={`#${ind.id}`} className="block rounded-full px-3.5 py-1.5 font-medium text-navy-600 hover:bg-mist-100 hover:text-navy-900">

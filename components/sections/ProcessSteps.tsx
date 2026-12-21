@@ -11,11 +11,15 @@ export default function ProcessSteps({ tone = "light" }: { tone?: "light" | "dar
           as="li"
           key={step.title}
           delay={i * 70}
-          className={`border-b py-7 md:border-b-0 md:py-8 md:pr-6 ${i > 0 ? (light ? "md:border-l md:border-navy-200 md:pl-6" : "md:border-l md:border-white/15 md:pl-6") : ""} ${light ? "border-navy-200" : "border-white/15"}`}
+          className={`border-b py-6 md:border-b-0 md:py-8 md:pr-6 ${i > 0 ? (light ? "md:border-l md:border-navy-200 md:pl-6" : "md:border-l md:border-white/15 md:pl-6") : ""} ${light ? "border-navy-200" : "border-white/15"}`}
         >
-          <span className={`font-mono text-xs ${light ? "text-electric-600" : "text-electric-300"}`}>{String(i + 1).padStart(2, "0")}</span>
-          <h3 className={`mt-6 text-xl font-medium tracking-tight ${light ? "text-navy-950" : "text-white"}`}>{step.title}</h3>
-          <p className={`mt-2 text-[15px] leading-relaxed ${light ? "text-navy-600" : "text-navy-200"}`}>{step.body}</p>
+          <div className="flex gap-5 md:block">
+            <span className={`pt-1.5 font-mono text-xs md:pt-0 ${light ? "text-electric-600" : "text-electric-300"}`}>{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h3 className={`text-xl font-medium tracking-tight md:mt-6 ${light ? "text-navy-950" : "text-white"}`}>{step.title}</h3>
+              <p className={`mt-2 text-[15px] leading-relaxed ${light ? "text-navy-600" : "text-navy-200"}`}>{step.body}</p>
+            </div>
+          </div>
         </Reveal>
       ))}
     </ol>

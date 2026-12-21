@@ -317,8 +317,31 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-14 overflow-x-auto">
-            <table className="w-full min-w-[720px] border-collapse text-left">
+          {/* Mobile: one card per aspect, Ideasphere first */}
+          <dl className="mt-10 divide-y divide-white/10 border-y border-white/10 md:hidden">
+            {comparison.map((row) => (
+              <div key={row.label} className="py-6">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-navy-400">{row.label}</dt>
+                <dd className="mt-3 rounded-lg bg-white/[0.06] px-4 py-3">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-electric-300">Ideasphere</span>
+                  <span className="mt-1 block text-base font-medium text-white">{row.us}</span>
+                </dd>
+                <dd className="mt-3 grid grid-cols-2 gap-4 px-1 text-sm text-navy-300">
+                  <span>
+                    <span className="block text-xs text-navy-500">Dev agency</span>
+                    {row.dev}
+                  </span>
+                  <span>
+                    <span className="block text-xs text-navy-500">Marketing agency</span>
+                    {row.marketing}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-14 hidden md:block">
+            <table className="w-full border-collapse text-left">
               <caption className="sr-only">How Ideasphere compares with a typical development agency and a typical marketing agency</caption>
               <thead>
                 <tr className="border-b border-white/15 font-mono text-[11px] uppercase tracking-[0.12em]">

@@ -68,7 +68,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       }}
     >
       {/* Slides */}
-      <div className="relative min-h-[600px] sm:min-h-[640px] lg:h-[min(86vh,780px)] lg:min-h-[640px]">
+      <div className="relative min-h-[max(600px,calc(100svh-4.5rem))] sm:min-h-[640px] lg:h-[min(86vh,780px)] lg:min-h-[640px]">
         {slides.map((s, i) => {
           const active = i === index;
           return (
@@ -94,18 +94,19 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 <div aria-hidden="true" className="absolute inset-0" style={{ background: fallbacks[i % fallbacks.length] }} />
               )}
               {/* Legibility overlays */}
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/70 to-navy-950/10" />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/40" />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-950 from-[38%] via-navy-950/75 via-[62%] to-navy-950/10 md:hidden" />
+              <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-navy-950/95 via-navy-950/70 to-navy-950/10 md:block" />
+              <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-t from-navy-950 via-transparent to-navy-950/40 md:block" />
 
-              <div className="container-site relative flex h-full flex-col justify-end pb-40 pt-28 sm:pb-44 lg:justify-center lg:pb-24">
+              <div className="container-site relative flex h-full flex-col justify-end pb-28 pt-24 sm:pb-44 lg:justify-center lg:pb-24">
                 <p className="eyebrow text-electric-200">
                   {String(i + 1).padStart(2, "0")} / {s.label}
                 </p>
-                <p className="mt-6 max-w-[14ch] text-[2.9rem] font-medium leading-[1] tracking-[-0.04em] text-white sm:text-7xl lg:text-[6rem]">
+                <p className="mt-5 max-w-[14ch] text-[2.6rem] min-[380px]:text-[2.9rem] font-medium leading-[1] tracking-[-0.04em] text-white sm:text-7xl lg:text-[6rem]">
                   {s.title}
                 </p>
-                <p className="mt-6 max-w-md text-lg leading-relaxed text-navy-100 sm:text-xl">{s.body}</p>
-                <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <p className="mt-5 max-w-md text-[17px] leading-relaxed text-navy-100 sm:text-xl">{s.body}</p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Link
                     href={s.cta.href}
                     tabIndex={active ? 0 : -1}
@@ -130,7 +131,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
 
       {/* Controls */}
       <div className="absolute inset-x-0 bottom-0 z-10">
-        <div className="container-site flex items-end gap-4 pb-6 sm:pb-8">
+        <div className="container-site flex items-center gap-4 pb-4 sm:pb-6">
           <div role="tablist" aria-label="Choose a slide" className="grid flex-1 grid-cols-3 gap-3 sm:gap-6">
             {slides.map((s, i) => {
               const active = i === index;
@@ -142,7 +143,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                   aria-selected={active}
                   aria-controls={`hero-slide-${s.id}`}
                   onClick={() => go(i)}
-                  className="group text-left"
+                  className="group py-2 text-left"
                 >
                   <span className="relative block h-[2px] overflow-hidden rounded bg-white/20">
                     <span
@@ -155,7 +156,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                       }}
                     />
                   </span>
-                  <span className={`mt-3 block font-mono text-[11px] uppercase tracking-[0.1em] transition sm:text-xs ${active ? "text-white" : "text-navy-300 group-hover:text-white"}`}>
+                  <span className={`mt-3 block font-mono text-xs uppercase tracking-[0.1em] transition sm:text-xs ${active ? "text-white" : "text-navy-300 group-hover:text-white"}`}>
                     {s.label}
                   </span>
                 </button>
@@ -165,7 +166,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
-            className="mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-white/60"
+            className="mb-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-white/60"
             aria-label={paused ? "Play slideshow" : "Pause slideshow"}
           >
             {paused ? (

@@ -49,7 +49,7 @@ export default function NewsletterForm({ tone = "dark", id = "newsletter-email" 
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@company.com"
           disabled={status === "loading"}
-          className={`min-w-0 flex-1 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:ring-4 ${
+          className={`min-w-0 flex-1 rounded-full px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-4 ${
             dark
               ? "border border-white/15 bg-white/[0.05] text-white placeholder:text-navy-300 focus:border-electric-400 focus:ring-electric-500/20"
               : "border border-navy-200 bg-white text-navy-900 placeholder:text-navy-300 focus:border-electric-500 focus:ring-electric-500/15"

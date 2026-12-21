@@ -36,7 +36,7 @@ export default function PracticeTabs({
 
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-      <div role="tablist" aria-orientation="vertical" aria-label="Practices" className="flex gap-2 overflow-x-auto pb-1 lg:col-span-4 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-navy-200 lg:pb-0">
+      <div role="tablist" aria-orientation="vertical" aria-label="Practices" className="grid grid-cols-3 gap-2 lg:col-span-4 lg:flex lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-navy-200 lg:pb-0">
         {pillars.map((p, i) => {
           const selected = i === active;
           return (
@@ -52,15 +52,18 @@ export default function PracticeTabs({
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={(e) => onKey(e, i)}
-              className={`group shrink-0 rounded-lg border px-4 py-3 text-left transition lg:rounded-none lg:border-0 lg:border-b lg:border-navy-200 lg:px-0 lg:py-6 ${
+              className={`group rounded-lg border px-3 py-3 text-left transition lg:rounded-none lg:border-0 lg:border-b lg:border-navy-200 lg:px-0 lg:py-6 ${
                 selected ? "border-navy-900 bg-navy-900 text-white lg:bg-transparent lg:text-navy-950" : "border-navy-200 text-navy-500 hover:text-navy-900"
               }`}
             >
-              <span className="flex items-baseline gap-4">
-                <span className={`font-mono text-xs ${selected ? "text-electric-300 lg:text-electric-600" : "text-navy-400"}`}>
+              <span className="flex items-baseline gap-2 sm:gap-4">
+                <span className={`hidden font-mono text-xs sm:inline ${selected ? "text-electric-300 lg:text-electric-600" : "text-navy-400"}`}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="text-base font-medium tracking-tight lg:text-2xl">{p.shortName}</span>
+                <span className="text-[15px] font-medium tracking-tight sm:text-base lg:text-2xl">
+                  <span className="sm:hidden">{p.verb}</span>
+                  <span className="hidden sm:inline">{p.shortName}</span>
+                </span>
                 <Icon
                   name="arrow-right"
                   className={`ml-auto hidden h-5 w-5 transition lg:block ${selected ? "translate-x-0 opacity-100 text-electric-600" : "-translate-x-2 opacity-0"}`}
