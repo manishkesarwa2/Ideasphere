@@ -7,10 +7,10 @@ export default function WorkCard({ item, featured = false }: { item: WorkItem; f
   if (item.placeholder) {
     return (
       <article className="flex h-full flex-col rounded-2xl border border-dashed border-navy-200 bg-mist-50 p-7">
-        <p className="inline-flex w-fit items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
+        <p className="inline-flex w-fit items-center rounded-md bg-amber-100 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-amber-800">
           Placeholder · awaiting verified case study
         </p>
-        <h3 className="mt-5 text-xl font-semibold text-navy-900">
+        <h3 className="mt-5 text-xl font-medium tracking-tight text-navy-900">
           {item.name}: {item.category}
         </h3>
         <p className="mt-3 flex-1 leading-relaxed text-navy-500">{item.summary}</p>
@@ -27,22 +27,22 @@ export default function WorkCard({ item, featured = false }: { item: WorkItem; f
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 opacity-90"
-        style={{ background: "radial-gradient(70% 60% at 100% 0%, rgba(124,77,255,0.28) 0%, transparent 70%), radial-gradient(60% 60% at 0% 100%, rgba(59,100,255,0.22) 0%, transparent 70%)" }}
+        className="absolute inset-0"
+        style={{ background: "radial-gradient(60% 70% at 100% 0%, rgba(59,100,255,0.16) 0%, transparent 70%)" }}
       />
       <div className="relative flex flex-1 flex-col">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-violet-300/40 bg-violet-500/15 px-3 py-1 text-xs font-semibold text-violet-100">
+          <span className="rounded-md border border-white/15 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-navy-100">
             {item.type === "internal-venture" ? "Internal venture · built by Ideasphere" : "Client engagement"}
           </span>
-          <span className="text-xs text-navy-200">{item.category}</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-navy-300">{item.category}</span>
         </div>
-        <h3 className={`mt-6 font-semibold ${featured ? "text-3xl sm:text-4xl" : "text-2xl"}`}>{item.name}</h3>
+        <h3 className={`mt-8 font-medium tracking-[-0.03em] ${featured ? "text-4xl sm:text-5xl" : "text-2xl"}`}>{item.name}</h3>
         <p className={`mt-4 max-w-2xl leading-relaxed text-navy-100 ${featured ? "text-lg" : ""}`}>{item.summary}</p>
         {item.capabilities.length > 0 && (
           <ul className="mt-6 flex flex-wrap gap-2" aria-label="Capabilities used">
             {item.capabilities.map((c) => (
-              <li key={c} className="rounded-full border border-white/15 px-3 py-1 text-xs text-navy-100">
+              <li key={c} className="rounded-md bg-white/[0.06] px-2.5 py-1 text-xs text-navy-100">
                 {c}
               </li>
             ))}

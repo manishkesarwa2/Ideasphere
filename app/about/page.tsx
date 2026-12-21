@@ -4,7 +4,6 @@ import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import PageHero from "@/components/sections/PageHero";
 import CTASection from "@/components/sections/CTASection";
-import HeroVisual from "@/components/visuals/HeroVisual";
 import { company, differentiators, pillars } from "@/data/site";
 import type { IconName } from "@/components/ui/Icon";
 import { pageMetadata } from "@/lib/seo";
@@ -35,11 +34,6 @@ export default function AboutPage() {
           </>
         }
         intro="We help startups, small and medium businesses and established organisations use AI, software engineering, automation and digital marketing to build better businesses."
-        aside={
-          <div className="mx-auto max-w-[420px]">
-            <HeroVisual />
-          </div>
-        }
       >
         <ButtonLink href="/contact?type=consultation" size="lg" arrow>
           Schedule a Consultation
@@ -70,13 +64,13 @@ export default function AboutPage() {
           <div className="grid gap-10 lg:grid-cols-2">
             <Reveal className="card-dark p-8 sm:p-10">
               <p className="eyebrow text-electric-300">Mission</p>
-              <h2 id="mission-title" className="mt-4 text-2xl font-semibold leading-snug text-white sm:text-3xl">
+              <h2 id="mission-title" className="mt-4 text-2xl font-medium tracking-tight leading-snug text-white sm:text-3xl">
                 To help startups, small and medium businesses and established organisations use AI, software engineering, automation and digital marketing to build better businesses.
               </h2>
             </Reveal>
             <Reveal delay={100} className="card-dark p-8 sm:p-10">
               <p className="eyebrow text-violet-300">What we stand for</p>
-              <p className="mt-4 font-display text-4xl font-semibold text-white sm:text-5xl">{company.tagline}</p>
+              <p className="mt-4 text-4xl font-medium tracking-[-0.03em] text-white sm:text-5xl">{company.tagline}</p>
               <ul className="mt-8 grid grid-cols-2 gap-3 text-sm text-navy-200">
                 {pillars.map((p) => (
                   <li key={p.slug} className="flex items-center gap-2">
@@ -97,7 +91,7 @@ export default function AboutPage() {
             {values.map((v, i) => (
               <Reveal as="li" key={v.title} delay={i * 60} className="rounded-2xl bg-white p-7 shadow-sm">
                 <Icon name={v.icon} className="h-6 w-6 text-electric-600" />
-                <h3 className="mt-5 text-lg font-semibold text-navy-900">{v.title}</h3>
+                <h3 className="mt-5 text-lg font-medium tracking-tight text-navy-900">{v.title}</h3>
                 <p className="mt-2 leading-relaxed text-navy-500">{v.body}</p>
               </Reveal>
             ))}
@@ -118,7 +112,7 @@ export default function AboutPage() {
               <li key={d.title} className="flex gap-5 py-6">
                 <Icon name={d.icon} className="mt-1 h-6 w-6 shrink-0 text-electric-600" />
                 <div>
-                  <h3 className="text-lg font-semibold text-navy-900">{d.title}</h3>
+                  <h3 className="text-lg font-medium tracking-tight text-navy-900">{d.title}</h3>
                   <p className="mt-1.5 leading-relaxed text-navy-500">{d.body}</p>
                 </div>
               </li>
@@ -131,8 +125,8 @@ export default function AboutPage() {
       <section className="bg-mist-50 py-16" aria-labelledby="team-title">
         <div className="container-site">
           <div className="rounded-2xl border border-dashed border-navy-200 bg-white p-8 sm:p-10">
-            <p className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Placeholder · leadership profiles</p>
-            <h2 id="team-title" className="mt-4 text-2xl font-semibold text-navy-900">
+            <p className="inline-flex rounded-md bg-amber-100 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-amber-800">Placeholder · leadership profiles</p>
+            <h2 id="team-title" className="mt-4 text-2xl font-medium tracking-tight text-navy-900">
               The people behind Ideasphere
             </h2>
             <p className="mt-2 max-w-2xl text-navy-500">

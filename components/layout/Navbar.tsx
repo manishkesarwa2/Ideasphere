@@ -144,7 +144,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden rounded-full bg-electric-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-electric-600 sm:inline-flex"
+            className="hidden rounded-lg bg-electric-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-electric-600 sm:inline-flex"
           >
             Let&apos;s Talk
           </Link>
@@ -194,7 +194,7 @@ export default function Navbar() {
           </ul>
           <Link
             href="/contact"
-            className="mt-6 flex w-full items-center justify-center rounded-full bg-electric-500 px-5 py-3.5 font-semibold text-white"
+            className="mt-6 flex w-full items-center justify-center rounded-lg bg-electric-500 px-5 py-3.5 font-semibold text-white"
           >
             Let&apos;s Talk
           </Link>

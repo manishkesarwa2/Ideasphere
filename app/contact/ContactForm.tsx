@@ -77,7 +77,7 @@ export default function ContactForm() {
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
           <Icon name="check" className="h-7 w-7" strokeWidth={2} />
         </span>
-        <h2 className="mt-6 text-2xl font-semibold text-navy-900">Thank you. We&apos;ve received your message.</h2>
+        <h2 className="mt-6 text-2xl font-medium tracking-tight text-navy-900">Thank you. We&apos;ve received your message.</h2>
         <p className="mt-3 max-w-md text-navy-500">
           A member of our team will review your challenge and get back to you within one business day.
         </p>

@@ -54,7 +54,7 @@ export default function SolutionsPage() {
                   <p className="eyebrow text-electric-600">
                     {String(i + 1).padStart(2, "0")} · {p.verb}
                   </p>
-                  <h3 id={`pillar-${p.slug}`} className="mt-3 text-2xl font-semibold text-navy-900 sm:text-3xl">
+                  <h3 id={`pillar-${p.slug}`} className="mt-3 text-2xl font-medium tracking-tight text-navy-900 sm:text-3xl">
                     {p.name}
                   </h3>
                   <p className="mt-3 text-lg font-medium text-navy-700">{p.keyMessage}</p>
@@ -102,7 +102,7 @@ export default function SolutionsPage() {
               { t: "Grow a consumer brand", d: "B2C Marketing + automation for retention journeys" },
             ].map((x) => (
               <li key={x.t} className="rounded-2xl border border-navy-100 p-6">
-                <h3 className="text-lg font-semibold text-navy-900">{x.t}</h3>
+                <h3 className="text-lg font-medium tracking-tight text-navy-900">{x.t}</h3>
                 <p className="mt-2 text-[15px] text-navy-500">{x.d}</p>
               </li>
             ))}

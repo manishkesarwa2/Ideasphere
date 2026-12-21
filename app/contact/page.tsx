@@ -37,7 +37,6 @@ export default function ContactPage() {
           <div className="lg:col-span-5">
             <Breadcrumbs items={[{ name: "Contact", path: "/contact" }]} />
             <p className="eyebrow text-electric-300">
-              <span className="h-px w-6 bg-electric-400" aria-hidden="true" />
               Let&apos;s talk
             </p>
             <h1 className="mt-5 text-4xl font-semibold leading-[1.08] text-white sm:text-5xl">
@@ -94,7 +93,7 @@ export default function ContactPage() {
 function ContactHeading() {
   return (
     <div className="mb-8">
-      <h2 className="text-2xl font-semibold text-navy-900">Tell us about your business</h2>
+      <h2 className="text-2xl font-medium tracking-tight text-navy-900">Tell us about your business</h2>
       <p className="mt-1.5 text-navy-500">It takes about two minutes. Prefer a call? Mention it in your message and we&apos;ll schedule a consultation.</p>
     </div>
   );

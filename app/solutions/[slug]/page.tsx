@@ -9,7 +9,7 @@ import JsonLd from "@/components/ui/JsonLd";
 import PillarVisual from "@/components/visuals/PillarVisual";
 import PageHero from "@/components/sections/PageHero";
 import CTASection from "@/components/sections/CTASection";
-import { getPillar, pillars, work } from "@/data/site";
+import { getPillar, pillars, useCases, work } from "@/data/site";
 import { absoluteUrl, faqJsonLd, organizationId, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -75,14 +75,14 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       </PageHero>
 
       {/* Intro + who it's for */}
-      <section className="section bg-white" aria-labelledby="overview-title">
+      <section className="section bg-mist-50" aria-labelledby="overview-title">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeading id="overview-title" tone="light" eyebrow="Overview" title={`Why ${p.shortName} with Ideasphere`} />
             <p className="mt-6 text-lg leading-relaxed text-navy-600">{p.intro}</p>
           </div>
           <aside className="lg:col-span-5">
-            <div className="rounded-2xl bg-mist-50 p-7">
+            <div className="rounded-2xl bg-white p-7 ring-1 ring-navy-100">
               <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-navy-500">Who it&apos;s for</h3>
               <ul className="mt-5 space-y-3">
                 {p.audience.map((a) => (
@@ -98,14 +98,14 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       </section>
 
       {/* Problems */}
-      <section className="section bg-mist-50" aria-labelledby="problems-title">
+      <section className="section bg-white" aria-labelledby="problems-title">
         <div className="container-site">
           <SectionHeading id="problems-title" tone="light" eyebrow="Challenges we solve" title="Sound familiar?" />
           <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-navy-100 bg-navy-100 md:grid-cols-2">
             {p.problems.map((x, i) => (
               <Reveal as="li" key={x.title} delay={i * 60} className="bg-white p-7 sm:p-8">
-                <span className="font-display text-sm font-semibold text-electric-600">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 text-xl font-semibold text-navy-900">{x.title}</h3>
+                <span className="font-mono text-xs text-electric-600">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 text-xl font-medium tracking-tight text-navy-900">{x.title}</h3>
                 <p className="mt-2 leading-relaxed text-navy-500">{x.body}</p>
               </Reveal>
             ))}
@@ -116,20 +116,55 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       {/* Services */}
       <section id="services" className="section scroll-mt-20 bg-navy-950" aria-labelledby="services-title">
         <div className="container-site">
-          <SectionHeading
-            id="services-title"
-            eyebrow="What's included"
-            title={`${p.shortName} services`}
-            intro="Engage us for a single service or a combined programme. Every engagement is scoped around the outcome you need."
-          />
-          <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <SectionHeading
+              className="lg:col-span-8"
+              id="services-title"
+              eyebrow="What's included"
+              title={`${p.shortName} services`}
+            />
+            <p className="text-lg leading-relaxed text-navy-200 lg:col-span-4">
+              Engage us for a single service or a combined programme. Every engagement is scoped around the outcome you need.
+            </p>
+          </div>
+          <ul className="mt-14 grid border-t border-white/10 md:grid-cols-2 lg:grid-cols-3">
             {p.services.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={(i % 3) * 60} className="card-dark p-7 transition hover:border-white/20">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-electric-500/15 text-electric-300">
-                  <Icon name={s.icon} className="h-5 w-5" />
-                </span>
-                <h3 className="mt-5 text-lg font-semibold text-white">{s.title}</h3>
+              <Reveal as="li" key={s.title} delay={(i % 3) * 50} className="border-b border-white/10 py-8 md:pr-8">
+                <span className="font-mono text-xs text-electric-300">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 text-xl font-medium tracking-tight text-white">{s.title}</h3>
                 <p className="mt-2 leading-relaxed text-navy-200">{s.body}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Example work */}
+      <section className="section bg-mist-50" aria-labelledby="examples-title">
+        <div className="container-site">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <SectionHeading
+              className="lg:col-span-8"
+              id="examples-title"
+              tone="light"
+              eyebrow="In practice"
+              title={
+                <>
+                  What this <span className="text-gradient-dark">can look like</span>
+                </>
+              }
+            />
+            <p className="text-navy-500 lg:col-span-4">
+              Typical examples of the work in this practice, to make the services concrete. They are illustrative, not client case studies.
+            </p>
+          </div>
+          <ul className="mt-12 grid gap-5 lg:grid-cols-3">
+            {useCases[p.slug].map((ex, i) => (
+              <Reveal as="li" key={ex.title} delay={i * 70} className="flex flex-col rounded-2xl bg-white p-8 ring-1 ring-navy-100">
+                <span className="font-mono text-xs text-electric-600">Example {String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-6 text-2xl font-medium tracking-tight text-navy-950">{ex.title}</h3>
+                <p className="mt-3 flex-1 leading-relaxed text-navy-600">{ex.body}</p>
+                <p className="mt-6 border-t border-navy-100 pt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-navy-400">{ex.stack}</p>
               </Reveal>
             ))}
           </ul>
@@ -147,11 +182,11 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                   {i < p.approach.length - 1 && (
                     <span aria-hidden="true" className="absolute left-[19px] top-11 h-[calc(100%-2.75rem)] w-px bg-navy-100" />
                   )}
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-electric-200 bg-electric-50 font-display text-sm font-semibold text-electric-700">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-navy-200 bg-white font-mono text-xs text-navy-900">
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="text-xl font-semibold text-navy-900">{a.title}</h3>
+                    <h3 className="text-xl font-medium tracking-tight text-navy-900">{a.title}</h3>
                     <p className="mt-1.5 leading-relaxed text-navy-500">{a.body}</p>
                   </div>
                 </li>
@@ -160,7 +195,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
           </div>
           <aside className="lg:col-span-5">
             <div className="rounded-2xl bg-navy-900 p-8 text-white">
-              <h3 className="text-xl font-semibold">Outcomes we work towards</h3>
+              <h3 className="text-xl font-medium tracking-tight">Outcomes we work towards</h3>
               <ul className="mt-6 space-y-4">
                 {p.outcomes.map((o) => (
                   <li key={o} className="flex gap-3 text-navy-100">
@@ -181,11 +216,11 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       </section>
 
       {relatedWork.length > 0 && (
-        <section className="bg-mist-50 py-16" aria-labelledby="related-work-title">
+        <section className="bg-white pb-4 pt-0" aria-labelledby="related-work-title">
           <div className="container-site flex flex-col gap-6 rounded-2xl border border-navy-100 bg-white p-8 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="eyebrow text-electric-600">Related work</p>
-              <h2 id="related-work-title" className="mt-2 text-2xl font-semibold text-navy-900">
+              <h2 id="related-work-title" className="mt-2 text-2xl font-medium tracking-tight text-navy-900">
                 {relatedWork.map((w) => w.name).join(", ")}
               </h2>
               <p className="mt-1 text-navy-500">{relatedWork[0].summary}</p>
@@ -212,7 +247,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       {/* Related pillars */}
       <section className="bg-mist-50 py-16" aria-labelledby="related-title">
         <div className="container-site">
-          <h2 id="related-title" className="text-2xl font-semibold text-navy-900">
+          <h2 id="related-title" className="text-2xl font-medium tracking-tight text-navy-900">
             Often combined with
           </h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-2">
@@ -226,7 +261,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
                     <Icon name={r.icon} className="h-5 w-5" />
                   </span>
                   <span className="flex-1">
-                    <span className="block text-lg font-semibold text-navy-900">{r.name}</span>
+                    <span className="block text-lg font-medium tracking-tight text-navy-900">{r.name}</span>
                     <span className="mt-1 block text-navy-500">{r.keyMessage}</span>
                   </span>
                   <Icon name="arrow-right" className="mt-1 h-5 w-5 text-navy-300 transition group-hover:translate-x-1 group-hover:text-electric-600" />

@@ -95,7 +95,7 @@ export default function HowWeWorkPage() {
             {models.map((m, i) => (
               <Reveal as="li" key={m.title} delay={i * 80} className="card-dark p-8">
                 <Icon name={m.icon} className="h-6 w-6 text-electric-300" />
-                <h3 className="mt-5 text-xl font-semibold text-white">{m.title}</h3>
+                <h3 className="mt-5 text-xl font-medium tracking-tight text-white">{m.title}</h3>
                 <p className="mt-2 leading-relaxed text-navy-200">{m.body}</p>
               </Reveal>
             ))}

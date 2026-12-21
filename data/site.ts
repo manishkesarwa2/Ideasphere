@@ -536,39 +536,45 @@ export const capabilities: { label: string; items: string[]; icon: IconName }[] 
  */
 export const verifiedStats: { value: string; label: string }[] = [];
 
-export const challenges: { title: string; body: string; icon: IconName; pillar: PillarSlug }[] = [
+export const challenges: { title: string; fix: string; body: string; icon: IconName; pillar: PillarSlug }[] = [
   {
     title: "Manual business processes",
+    fix: "AI agents and workflows take over the repetitive steps and hand off exceptions to people.",
     body: "Your team spends hours on data entry, follow-ups and hand-offs that software could handle.",
     icon: "clock",
     pillar: "ai-automation",
   },
   {
     title: "Outdated software",
+    fix: "We modernise in stages, replacing the riskiest parts first without stopping the business.",
     body: "Legacy systems and spreadsheets limit how fast you can change and integrate.",
     icon: "server",
     pillar: "product-development",
   },
   {
     title: "Slow product development",
+    fix: "A focused team ships working software in short, demonstrable cycles.",
     body: "Releases slip, roadmaps stall and good ideas wait months to reach customers.",
     icon: "rocket",
     pillar: "product-development",
   },
   {
     title: "Lack of qualified leads",
+    fix: "Clear positioning, the right two or three channels and automated follow-up.",
     body: "Pipeline relies on referrals, so growth is unpredictable quarter to quarter.",
     icon: "target",
     pillar: "b2b-marketing",
   },
   {
     title: "Poor digital visibility",
+    fix: "Search and AI-answer optimisation built on content buyers actually need.",
     body: "Customers searching, on Google or AI assistants, find your competitors first.",
     icon: "search",
     pillar: "b2b-marketing",
   },
   {
     title: "Inefficient customer acquisition",
+    fix: "Measurement first, then disciplined creative and channel testing.",
     body: "Marketing spend grows, but customers acquired and revenue don't keep pace.",
     icon: "chart",
     pillar: "b2c-marketing",
@@ -877,3 +883,154 @@ export const legacyInterestMap: Record<string, string> = {
   partnership: "partnership",
   other: "other",
 };
+
+/* -------------------------------------------------------------------------- */
+/* Positioning additions (v2): concrete examples, entry offers, comparison    */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Example workflows and builds for each practice. These describe the kind of
+ * work we do; they are NOT client case studies and must not be presented as such.
+ */
+export const useCases: Record<PillarSlug, { title: string; body: string; stack: string }[]> = {
+  "ai-automation": [
+    {
+      title: "Inbound lead agent",
+      body: "Every website or LinkedIn lead is enriched, scored against your ideal customer profile, routed to the right owner and sent a personalised first reply, with the full history written to your CRM.",
+      stack: "n8n · LLM · CRM",
+    },
+    {
+      title: "Document intake",
+      body: "Invoices, purchase orders or application forms are read, validated and entered into your systems. Only the exceptions reach a person for review.",
+      stack: "Document AI · Workflow · ERP",
+    },
+    {
+      title: "Support co-pilot",
+      body: "Incoming tickets are classified and prioritised, and agents get a drafted answer grounded in your help centre and policies.",
+      stack: "Retrieval · Helpdesk · LLM",
+    },
+  ],
+  "product-development": [
+    {
+      title: "SaaS MVP",
+      body: "A first release with sign-up, billing, roles and an admin console, scoped around the one workflow that proves your idea.",
+      stack: "Next.js · Postgres · Stripe/Razorpay",
+    },
+    {
+      title: "AI feature inside an existing product",
+      body: "Search, summarisation or an assistant added to your product with evaluation, guardrails and usage tracking from day one.",
+      stack: "LLM APIs · Retrieval · Analytics",
+    },
+    {
+      title: "Spreadsheet-to-platform",
+      body: "A business-critical process running on spreadsheets and email becomes a secure internal platform your team can rely on.",
+      stack: "Web app · Integrations · Cloud",
+    },
+  ],
+  "b2b-marketing": [
+    {
+      title: "Founder-led LinkedIn programme",
+      body: "A positioning workshop, an editorial calendar and ghostwritten posts that build the founder's authority with the right buyers.",
+      stack: "LinkedIn · Content · CRM",
+    },
+    {
+      title: "Search and AI-answer visibility",
+      body: "Technical SEO, structured content and comparison pages that help Google and AI assistants understand and cite your expertise.",
+      stack: "SEO · GEO · Schema",
+    },
+    {
+      title: "Pipeline engine",
+      body: "Offers, landing pages and nurture sequences connected to your CRM, so marketing reports in qualified meetings, not clicks.",
+      stack: "Landing pages · Email · Automation",
+    },
+  ],
+  "b2c-marketing": [
+    {
+      title: "Paid acquisition reset",
+      body: "Account restructure, creative testing framework and measurement setup across Google and Meta, focused on profitable acquisition.",
+      stack: "Google Ads · Meta · GA4",
+    },
+    {
+      title: "Local demand programme",
+      body: "Google Business Profile optimisation, location pages and a review strategy that wins customers searching nearby.",
+      stack: "Local SEO · Reviews · Maps",
+    },
+    {
+      title: "Retention journeys",
+      body: "Welcome, post-purchase and win-back journeys across email and WhatsApp that bring customers back.",
+      stack: "Email · WhatsApp · CRM",
+    },
+  ],
+};
+
+/**
+ * Productised ways to start an engagement.
+ * TODO(content): confirm durations and whether to publish starting prices.
+ */
+export const startingPoints: {
+  name: string;
+  duration: string;
+  for: string;
+  body: string;
+  outputs: string[];
+  href: string;
+}[] = [
+  {
+    name: "AI Automation Audit",
+    duration: "2 weeks",
+    for: "Teams that suspect AI could save time but don't know where to start",
+    body: "We map your core processes, size the automation opportunities and build one working prototype on your own data.",
+    outputs: ["Process map", "Prioritised automation roadmap", "Working prototype"],
+    href: "/contact?service=ai-automation",
+  },
+  {
+    name: "Product Discovery Sprint",
+    duration: "2–3 weeks",
+    for: "Founders and product teams with an idea or a stalled roadmap",
+    body: "We define the first release, test a clickable prototype with users and produce a build plan you can take to any team.",
+    outputs: ["Scoped first release", "Clickable prototype", "Architecture and estimate"],
+    href: "/contact?service=product-development",
+  },
+  {
+    name: "Growth Diagnostic",
+    duration: "2 weeks",
+    for: "B2B and consumer businesses whose growth has plateaued",
+    body: "We audit positioning, channels, funnel and tracking, then hand you a focused 90-day plan with the few moves that matter most.",
+    outputs: ["Channel and funnel audit", "Positioning recommendations", "90-day growth plan"],
+    href: "/contact?service=b2b-marketing",
+  },
+];
+
+/** How Ideasphere compares with the alternatives buyers usually consider. */
+export const comparison: { label: string; dev: string; marketing: string; us: string }[] = [
+  {
+    label: "Starting point",
+    dev: "A specification to build",
+    marketing: "A channel to run",
+    us: "The business problem and the outcome you need",
+  },
+  {
+    label: "AI and automation",
+    dev: "Added on request",
+    marketing: "Rarely in scope",
+    us: "Considered in every engagement",
+  },
+  {
+    label: "After launch",
+    dev: "Handover and maintenance",
+    marketing: "Monthly activity reports",
+    us: "Optimising adoption, efficiency and revenue",
+  },
+  {
+    label: "Team",
+    dev: "Engineers",
+    marketing: "Marketers",
+    us: "Product, engineering, automation and growth, working as one team",
+  },
+  {
+    label: "Measured by",
+    dev: "Features delivered",
+    marketing: "Impressions and clicks",
+    us: "Time saved, products shipped and qualified pipeline",
+  },
+];

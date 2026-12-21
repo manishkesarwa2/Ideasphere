@@ -126,7 +126,7 @@ export default function CareersPage() {
                 key={idx}
                 className="bg-gradient-to-br from-dark-700 to-dark-800 p-6 rounded-xl border border-white/10 hover:border-primary-500 transition-all"
               >
-                <h3 className="text-xl font-semibold text-white mb-2">
+                <h3 className="text-xl font-medium tracking-tight text-white mb-2">
                   {benefit.title}
                 </h3>
                 <p className="text-gray-300">{benefit.desc}</p>
@@ -155,7 +155,7 @@ export default function CareersPage() {
               >
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                   <div>
-                    <h3 className="text-2xl font-semibold text-white mb-2">
+                    <h3 className="text-2xl font-medium tracking-tight text-white mb-2">
                       {job.title}
                     </h3>
                     <div className="flex flex-wrap gap-3 text-sm">
@@ -218,7 +218,7 @@ export default function CareersPage() {
                 key={program.id}
                 className="bg-gradient-to-br from-primary-500/20 to-accent-500/20 rounded-xl p-8 border border-white/10"
               >
-                <h3 className="text-2xl font-semibold text-white mb-3">
+                <h3 className="text-2xl font-medium tracking-tight text-white mb-3">
                   {program.program}
                 </h3>
                 <div className="text-primary-400 font-semibold mb-4">
@@ -275,7 +275,7 @@ export default function CareersPage() {
             {submitted ? (
               <div className="text-center py-12">
                 <div className="text-6xl mb-4">✓</div>
-                <h3 className="text-2xl font-semibold text-white mb-2">
+                <h3 className="text-2xl font-medium tracking-tight text-white mb-2">
                   Application Submitted!
                 </h3>
                 <p className="text-gray-300">

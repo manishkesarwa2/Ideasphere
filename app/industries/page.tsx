@@ -58,7 +58,7 @@ export default function IndustriesPage() {
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-electric-300">
                   <Icon name={ind.icon} className="h-6 w-6" />
                 </span>
-                <h2 id={`${ind.id}-title`} className="mt-5 text-2xl font-semibold text-navy-900 sm:text-3xl">
+                <h2 id={`${ind.id}-title`} className="mt-5 text-2xl font-medium tracking-tight text-navy-900 sm:text-3xl">
                   {ind.name}
                 </h2>
                 <p className="mt-3 leading-relaxed text-navy-500">{ind.summary}</p>

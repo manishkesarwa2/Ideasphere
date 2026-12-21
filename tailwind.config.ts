@@ -12,18 +12,20 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "ui-serif", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
         // Brand foundations (2026 redesign)
         navy: {
-          50: "#eef1fb",
-          100: "#d9def3",
-          200: "#b3bde6",
-          300: "#8392cf",
-          400: "#5566b3",
-          500: "#36478f",
-          600: "#24326d",
-          700: "#18224f",
+          50: "#f1f2f6",
+          100: "#e1e4ec",
+          200: "#c3c8d6",
+          300: "#9aa1b5",
+          400: "#6b7389",
+          500: "#4a5269",
+          600: "#343b52",
+          700: "#1f2640",
           800: "#0f1738",
           900: "#0a1028",
           950: "#060a1c",
@@ -52,10 +54,11 @@ const config: Config = {
           800: "#4b1fa8",
           900: "#3f1d88",
         },
+        // Warm paper neutrals for light sections
         mist: {
-          50: "#f7f8fc",
-          100: "#eff1f8",
-          200: "#e2e6f1",
+          50: "#f6f5f1",
+          100: "#eeece6",
+          200: "#e1ded5",
         },
         // Legacy palettes kept so older pages keep rendering
         primary: {
