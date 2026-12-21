@@ -5,7 +5,7 @@ import { useId, useRef, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import type { Pillar } from "@/data/site";
 
-type Example = { title: string; body: string; stack: string };
+type Example = { title: string; body: string; stack: string; short?: string };
 
 /**
  * Accessible tabbed overview of the practices (WAI-ARIA tabs pattern).
@@ -89,37 +89,29 @@ export default function PracticeTabs({
             <h3 className="mt-4 text-2xl font-medium leading-snug tracking-[-0.02em] text-navy-950 sm:text-[2rem]">{p.keyMessage}</h3>
             <p className="mt-4 max-w-2xl leading-relaxed text-navy-600">{p.summary}</p>
 
-            <div className="mt-8 grid gap-8 md:grid-cols-2">
-              <div>
-                <h4 className="font-mono text-xs uppercase tracking-[0.12em] text-navy-400">What we deliver</h4>
-                <ul className="mt-4 divide-y divide-navy-100 border-y border-navy-100 text-[15px] text-navy-800">
-                  {p.services.map((s) => (
-                    <li key={s.title} className="py-2.5">
-                      {s.title}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-mono text-xs uppercase tracking-[0.12em] text-navy-400">For example</h4>
-                <ul className="mt-4 space-y-5">
-                  {examples[p.slug].map((ex) => (
-                    <li key={ex.title}>
-                      <p className="font-medium text-navy-950">{ex.title}</p>
-                      <p className="mt-1 text-[15px] leading-relaxed text-navy-600">{ex.body}</p>
-                      <p className="mt-1.5 font-mono text-[11px] text-navy-400">{ex.stack}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            <ul className="mt-7 grid gap-x-6 gap-y-3 text-[15px] text-navy-800 sm:grid-cols-2">
+              {p.services.slice(0, 4).map((s) => (
+                <li key={s.title} className="flex gap-2.5">
+                  <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-electric-600" />
+                  {s.title}
+                </li>
+              ))}
+            </ul>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-navy-100 pt-6">
+            {examples[p.slug][0] && (
+              <div className="mt-7 rounded-xl border border-electric-100 bg-electric-50/60 px-5 py-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-electric-700">For example</p>
+                <p className="mt-1.5 font-medium text-navy-950">{examples[p.slug][0].title}</p>
+                <p className="mt-1 text-[15px] leading-relaxed text-navy-600">{examples[p.slug][0].short ?? examples[p.slug][0].body}</p>
+              </div>
+            )}
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 href={`/solutions/${p.slug}`}
                 className="inline-flex items-center gap-2 rounded-lg bg-navy-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-800"
               >
-                Explore {p.shortName}
+                See all {p.shortName} services
                 <Icon name="arrow-right" className="h-4 w-4" />
               </Link>
               <Link href={`/contact?service=${p.serviceValue}`} className="text-sm font-semibold text-navy-800 underline decoration-navy-200 underline-offset-4 hover:decoration-electric-500">

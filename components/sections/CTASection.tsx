@@ -9,7 +9,7 @@ export default function CTASection({
       Let&apos;s build the solution <span className="text-gradient">together.</span>
     </>
   ),
-  body = "Tell us what you're trying to achieve. You'll hear back within one business day with initial thoughts and a suggested next step, with no obligation.",
+  body = "Tell us your goal. We reply within one business day with a suggested next step, no obligation.",
   primary = { href: "/contact", label: "Discuss Your Business Challenge" },
   secondary = { href: "/contact?type=consultation", label: "Schedule a Consultation" },
 }: {

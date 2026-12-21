@@ -440,42 +440,42 @@ export const verifiedStats: { value: string; label: string }[] = [];
 export const challenges: { title: string; fix: string; body: string; icon: IconName; pillar: PillarSlug }[] = [
   {
     title: "Manual business processes",
-    fix: "AI agents and workflows take over the repetitive steps and hand off exceptions to people.",
+    fix: "AI agents take over the repetitive steps.",
     body: "Your team spends hours on data entry, follow-ups and hand-offs that software could handle.",
     icon: "clock",
     pillar: "ai-automation",
   },
   {
     title: "Outdated software",
-    fix: "We modernise in stages, replacing the riskiest parts first without stopping the business.",
+    fix: "Modernised in stages, without stopping the business.",
     body: "Legacy systems and spreadsheets limit how fast you can change and integrate.",
     icon: "server",
     pillar: "product-development",
   },
   {
     title: "Slow product development",
-    fix: "A focused team ships working software in short, demonstrable cycles.",
+    fix: "Working software, shipped in short cycles.",
     body: "Releases slip, roadmaps stall and good ideas wait months to reach customers.",
     icon: "rocket",
     pillar: "product-development",
   },
   {
     title: "Lack of qualified leads",
-    fix: "Clear positioning, the right two or three channels and automated follow-up.",
+    fix: "Clear positioning and automated follow-up.",
     body: "Pipeline relies on referrals, so growth is unpredictable quarter to quarter.",
     icon: "target",
     pillar: "growth-marketing",
   },
   {
     title: "Poor digital visibility",
-    fix: "Search and AI-answer optimisation built on content buyers actually need.",
+    fix: "Get found on Google and in AI answers.",
     body: "Customers searching, on Google or AI assistants, find your competitors first.",
     icon: "search",
     pillar: "growth-marketing",
   },
   {
     title: "Inefficient customer acquisition",
-    fix: "Measurement first, then disciplined creative and channel testing.",
+    fix: "Measure first, then scale what works.",
     body: "Marketing spend grows, but customers acquired and revenue don't keep pace.",
     icon: "chart",
     pillar: "growth-marketing",
@@ -721,10 +721,11 @@ export const legacyInterestMap: Record<string, string> = {
  * Example workflows and builds for each practice. These describe the kind of
  * work we do; they are NOT client case studies and must not be presented as such.
  */
-export const useCases: Record<PillarSlug, { title: string; body: string; stack: string }[]> = {
+export const useCases: Record<PillarSlug, { title: string; body: string; stack: string; short?: string }[]> = {
   "ai-automation": [
     {
       title: "Inbound lead agent",
+      short: "Every new lead is scored, routed and answered in minutes, and logged in your CRM.",
       body: "Every website or LinkedIn lead is enriched, scored against your ideal customer profile, routed to the right owner and sent a personalised first reply, with the full history written to your CRM.",
       stack: "n8n · LLM · CRM",
     },
@@ -742,6 +743,7 @@ export const useCases: Record<PillarSlug, { title: string; body: string; stack: 
   "product-development": [
     {
       title: "SaaS MVP",
+      short: "A first release with sign-up, billing and an admin console, built around one core workflow.",
       body: "A first release with sign-up, billing, roles and an admin console, scoped around the one workflow that proves your idea.",
       stack: "Next.js · Postgres · Stripe/Razorpay",
     },
@@ -759,6 +761,7 @@ export const useCases: Record<PillarSlug, { title: string; body: string; stack: 
   "growth-marketing": [
     {
       title: "B2B pipeline engine",
+      short: "Positioning, LinkedIn, landing pages and nurture emails, all reported as qualified meetings.",
       body: "Positioning, a LinkedIn programme, landing pages and nurture sequences, all connected to your CRM and reported in qualified meetings.",
       stack: "LinkedIn · Email · CRM",
     },
