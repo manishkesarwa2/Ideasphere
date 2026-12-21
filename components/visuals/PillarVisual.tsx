@@ -11,8 +11,7 @@ export default function PillarVisual({ slug, className = "" }: { slug: PillarSlu
       <svg viewBox="0 0 320 180" className="relative h-full w-full">
         {slug === "ai-automation" && <Automation />}
         {slug === "product-development" && <Product />}
-        {slug === "b2b-marketing" && <B2B />}
-        {slug === "b2c-marketing" && <B2C />}
+        {slug === "growth-marketing" && <B2B />}
       </svg>
     </div>
   );
@@ -70,10 +69,10 @@ function Product() {
 
 function B2B() {
   const stages = [
-    { w: 240, label: "Visibility · SEO & GEO" },
-    { w: 196, label: "Engagement · LinkedIn & content" },
-    { w: 150, label: "Qualified leads" },
-    { w: 104, label: "Opportunities" },
+    { w: 240, label: "Visibility · SEO, GEO & social" },
+    { w: 196, label: "Engagement · content & ads" },
+    { w: 150, label: "Leads & first purchases" },
+    { w: 104, label: "Revenue" },
   ];
   return (
     <g fontSize="9" fontFamily="inherit">
@@ -95,34 +94,6 @@ function B2B() {
           </text>
         </g>
       ))}
-    </g>
-  );
-}
-
-function B2C() {
-  return (
-    <g fontSize="9" fontFamily="inherit">
-      <g fill="none" stroke="#8eabff">
-        <circle cx="96" cy="92" r="62" strokeOpacity="0.15" />
-        <circle cx="96" cy="92" r="42" strokeOpacity="0.3" />
-        <circle cx="96" cy="92" r="22" strokeOpacity="0.55" />
-      </g>
-      <circle cx="96" cy="92" r="8" fill="#5f85ff" />
-      {[
-        [58, 50],
-        [140, 64],
-        [52, 128],
-        [128, 136],
-        [76, 74],
-        [118, 104],
-      ].map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="3.5" fill="#b9ccff" fillOpacity="0.8" />
-      ))}
-      <path d="M182 140 C214 136 232 112 248 96 S280 52 300 40" fill="none" stroke="#9775ff" strokeWidth="2" />
-      <path d="M182 140 C214 136 232 112 248 96 S280 52 300 40 V150 H182 Z" fill="#7c4dff" fillOpacity="0.14" />
-      <circle cx="300" cy="40" r="4" fill="#fff" />
-      <text x="96" y="172" textAnchor="middle" fill="#c5cfe0">Right audience</text>
-      <text x="241" y="168" textAnchor="middle" fill="#c5cfe0">Revenue growth</text>
     </g>
   );
 }

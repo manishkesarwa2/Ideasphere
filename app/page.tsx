@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import Link from "next/link";
 import ButtonLink from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
@@ -6,6 +8,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import FAQ from "@/components/ui/FAQ";
 import JsonLd from "@/components/ui/JsonLd";
 import PracticeTabs from "@/components/sections/PracticeTabs";
+import HeroCarousel, { type HeroSlide } from "@/components/sections/HeroCarousel";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import CTASection from "@/components/sections/CTASection";
 import WorkCard from "@/components/sections/WorkCard";
@@ -31,17 +34,48 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const indexKeywords: Record<string, string> = {
-  "ai-automation": "AI agents · Workflow automation · CRM & support automation",
-  "product-development": "SaaS · AI applications · MVPs · Modernisation",
-  "b2b-marketing": "Demand generation · LinkedIn · SEO & GEO",
-  "b2c-marketing": "Performance · Social · Local SEO · Retention",
-};
+/** Hero photos are Unsplash-licensed (see public/hero/CREDITS.md). TODO(content): swap for own team photography. */
+const heroSlides: HeroSlide[] = [
+  {
+    id: "build",
+    label: "Build",
+    title: "Ideas into intelligent products.",
+    body: "SaaS, AI apps and MVPs, designed and built to launch fast and scale.",
+    cta: { label: "Build Your Product", href: "/solutions/product-development" },
+    image: "/hero/build.jpg",
+    alt: "Two developers reviewing code together on a laptop",
+  },
+  {
+    id: "automate",
+    label: "Automate",
+    title: "Automate what slows you down.",
+    body: "AI agents and workflows that connect your tools and give your team hours back.",
+    cta: { label: "Automate Your Business", href: "/solutions/ai-automation" },
+    image: "/hero/automate.jpg",
+    alt: "Engineer working at a computer inside an automated production cell",
+  },
+  {
+    id: "grow",
+    label: "Grow",
+    title: "Turn attention into customers.",
+    body: "Growth marketing for B2B pipelines and consumer brands, measured in revenue.",
+    cta: { label: "Grow Your Business", href: "/solutions/growth-marketing" },
+    image: "/hero/grow.jpg",
+    alt: "Team meeting around a table reviewing a presentation",
+  },
+];
+
+/** Drop image paths that don't exist yet so the carousel uses its branded backdrop. */
+function withAvailableImages(slides: HeroSlide[]) {
+  return slides.map((s) =>
+    s.image && fs.existsSync(path.join(process.cwd(), "public", s.image)) ? s : { ...s, image: undefined }
+  );
+}
 
 const homeFaqs = [
   {
     q: "What does Ideasphere do?",
-    a: "Ideasphere is an AI-powered business transformation and growth studio. We help businesses build digital products, adopt AI, automate operations and acquire customers through four connected practices: AI Automation & Intelligent Agents, Digital Product & Software Development, B2B Marketing & Growth, and B2C Marketing & Growth.",
+    a: "Ideasphere is an AI-powered business transformation and growth studio. We build digital products, automate operations with AI and help businesses win customers, through three practices: AI Automation, Product Development and Growth Marketing.",
   },
   {
     q: "Who does Ideasphere work with?",
@@ -49,7 +83,7 @@ const homeFaqs = [
   },
   {
     q: "How is Ideasphere different from a development or marketing agency?",
-    a: "We bring technology and growth together. The same partner that builds your product or automates your operations can also help you reach and convert customers, so strategy, engineering and marketing are planned around one set of business outcomes.",
+    a: "We build and we sell. The team that builds your product or automates your operations also helps you win customers, so everything is planned around one business outcome.",
   },
   {
     q: "Where is Ideasphere based?",
@@ -68,55 +102,12 @@ export default function HomePage() {
     <>
       <JsonLd data={faqJsonLd(homeFaqs)} />
 
-      {/* Hero ---------------------------------------------------------------- */}
-      <section className="bg-hero relative overflow-hidden" aria-labelledby="hero-title">
-        <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="container-site relative pt-16 sm:pt-24 lg:pt-28">
-          <p className="eyebrow text-navy-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-electric-400" aria-hidden="true" />
-            AI-powered business transformation &amp; growth studio
-          </p>
-          <h1
-            id="hero-title"
-            className="mt-8 max-w-[15ch] text-[2.75rem] font-medium leading-[1.02] tracking-[-0.04em] text-white sm:max-w-[18ch] sm:text-7xl lg:text-[5.5rem]"
-          >
-            We turn ideas into <span className="text-gradient">intelligent products</span> and technology into{" "}
-            <span className="text-gradient">measurable growth.</span>
-          </h1>
-          <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:items-end">
-            <p className="max-w-xl text-lg leading-relaxed text-navy-200 lg:col-span-6 lg:text-xl">{company.supporting}</p>
-            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end">
-              <ButtonLink href="/contact" size="lg" arrow>
-                Let&apos;s Talk About Your Business
-              </ButtonLink>
-              <ButtonLink href="#solutions" size="lg" variant="secondary">
-                Explore Our Solutions
-              </ButtonLink>
-            </div>
-          </div>
-
-          {/* Service index */}
-          <nav aria-label="Our practices" className="mt-20 border-t border-white/10 lg:mt-24">
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
-              {pillars.map((p, i) => (
-                <li key={p.slug} className={`border-b border-white/10 lg:border-b-0 ${i % 2 === 1 ? "sm:border-l" : ""} ${i > 0 ? "lg:border-l" : ""} sm:border-white/10`}>
-                  <Link href={`/solutions/${p.slug}`} className="group block py-7 transition sm:px-6 lg:py-10 lg:first:pl-0">
-                    <span className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-electric-300">
-                        {String(i + 1).padStart(2, "0")} · {p.verb}
-                      </span>
-                      <Icon name="arrow-up-right" className="h-4 w-4 text-navy-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
-                    </span>
-                    <span className="mt-5 block text-xl font-medium tracking-tight text-white">{p.shortName}</span>
-                    <span className="mt-2 block text-sm leading-relaxed text-navy-300">
-                      {indexKeywords[p.slug]}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
+      {/* Hero -------------------------------------------------------------- */}
+      <section className="relative" aria-labelledby="hero-title">
+        <h1 id="hero-title" className="sr-only">
+          Ideasphere: AI automation, product development and growth marketing
+        </h1>
+        <HeroCarousel slides={withAvailableImages(heroSlides)} />
       </section>
 
       {/* Capabilities ------------------------------------------------------- */}
@@ -127,7 +118,7 @@ export default function HomePage() {
               Capabilities under one roof
             </h2>
             <ul className="flex flex-wrap gap-x-8 gap-y-3 text-[15px] text-navy-200 lg:col-span-9">
-              {capabilities.flatMap((c) => c.items).map((item) => (
+              {capabilities.flatMap((c) => c.items.slice(0, 2)).map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <span className="h-1 w-1 rounded-full bg-navy-400" aria-hidden="true" />
                   {item}
@@ -160,12 +151,12 @@ export default function HomePage() {
               eyebrow="What we do"
               title={
                 <>
-                  Four practices. <span className="text-gradient-dark">One accountable team.</span>
+                  Three practices. <span className="text-gradient-dark">One team.</span>
                 </>
               }
             />
             <p className="text-lg leading-relaxed text-navy-600 lg:col-span-4">
-              Build the product, automate the operation, grow the customer base. Engage one practice or combine them. Either way, you work with a single team accountable for the outcome.
+              Build it, automate it, grow it. Use one practice or all three, with one team accountable for the result.
             </p>
           </div>
           <div className="mt-14">
@@ -186,7 +177,7 @@ export default function HomePage() {
               eyebrow="Problems we solve"
               title={
                 <>
-                  We start with the problem, <span className="text-gradient-dark">not the technology.</span>
+                  Problem first. <span className="text-gradient-dark">Technology second.</span>
                 </>
               }
             />
@@ -243,7 +234,7 @@ export default function HomePage() {
               }
             />
             <p className="text-lg leading-relaxed text-navy-600 lg:col-span-4">
-              Most clients begin with a short, fixed-scope engagement that produces something useful on its own, then continue with a build, programme or dedicated team.
+              Short, fixed-scope engagements that deliver something useful on their own.
             </p>
           </div>
           <ul className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -291,7 +282,7 @@ export default function HomePage() {
               tone="light"
               index="04"
               eyebrow="How we work"
-              title="A clear path from first conversation to measurable results."
+              title="From first call to measurable results."
             />
             <div className="lg:col-span-4 lg:text-right">
               <ButtonLink href="/how-we-work" variant="outline-dark" arrow>
@@ -317,12 +308,12 @@ export default function HomePage() {
               eyebrow="Why Ideasphere"
               title={
                 <>
-                  Not a dev shop. Not a marketing agency. <span className="text-gradient">A growth partner.</span>
+                  Not a dev shop. Not an agency. <span className="text-gradient">A growth partner.</span>
                 </>
               }
             />
             <p className="text-lg leading-relaxed text-navy-200 lg:col-span-4">
-              Most businesses hire one firm to build and another to sell, and the outcome falls between them. We bring both together.
+              One team that builds and sells, accountable for the outcome.
             </p>
           </div>
 
@@ -363,10 +354,10 @@ export default function HomePage() {
               id="work-title"
               index="06"
               eyebrow="Featured work"
-              title="We build and run our own products, too."
+              title="We build our own products, too."
             />
             <p className="text-lg leading-relaxed text-navy-200 lg:col-span-4">
-              Our ventures are where we test new approaches to AI and automation before we bring what works to clients.
+              Our ventures are where we prove ideas before bringing them to clients.
             </p>
           </div>
           <div className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -403,7 +394,7 @@ export default function HomePage() {
               tone="light"
               index="07"
               eyebrow="Who we help"
-              title="Built for businesses at every stage."
+              title="For every stage of growth."
             />
           </div>
           <ul className="border-t border-navy-200 lg:col-span-8">

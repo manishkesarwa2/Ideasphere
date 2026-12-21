@@ -48,6 +48,9 @@ const nextConfig: NextConfig = {
       { source: '/services', destination: '/solutions', permanent: true },
       { source: '/products', destination: '/work', permanent: true },
       { source: '/impact', destination: '/work', permanent: true },
+      // B2B and B2C marketing were merged into Growth Marketing
+      { source: '/solutions/b2b-marketing', destination: '/solutions/growth-marketing', permanent: true },
+      { source: '/solutions/b2c-marketing', destination: '/solutions/growth-marketing', permanent: true },
     ]
   }
 };

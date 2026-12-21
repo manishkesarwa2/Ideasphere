@@ -8,7 +8,7 @@ import type { Pillar } from "@/data/site";
 type Example = { title: string; body: string; stack: string };
 
 /**
- * Accessible tabbed overview of the four practices (WAI-ARIA tabs pattern).
+ * Accessible tabbed overview of the practices (WAI-ARIA tabs pattern).
  * All panels are server-rendered, so content is crawlable; only one is visible.
  */
 export default function PracticeTabs({

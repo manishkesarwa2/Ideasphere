@@ -10,9 +10,9 @@ import { pillars } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Solutions: AI Automation, Product Development & Marketing",
+  title: "Solutions: AI Automation, Product Development & Growth Marketing",
   description:
-    "Explore Ideasphere's four solution areas: AI automation and intelligent agents, digital product and software development, B2B marketing and growth, and B2C marketing and growth.",
+    "Ideasphere's three practices: AI automation and intelligent agents, digital product and software development, and growth marketing for B2B and consumer brands.",
   path: "/solutions",
 });
 
@@ -27,7 +27,7 @@ export default function SolutionsPage() {
             Build, automate and grow with <span className="text-gradient">one partner.</span>
           </>
         }
-        intro="Four connected practices cover the full journey from idea to revenue. Start with the one that fits your challenge today and add others as you grow."
+        intro="Three practices, from idea to revenue. Start with one, add the others as you grow."
       >
         <ButtonLink href="/contact" size="lg" arrow>
           Discuss Your Business Challenge
@@ -37,7 +37,7 @@ export default function SolutionsPage() {
       <section className="section bg-mist-50" aria-labelledby="pillars-title">
         <div className="container-site">
           <h2 id="pillars-title" className="sr-only">
-            Our four solution areas
+            Our three practices
           </h2>
           <div className="space-y-8">
             {pillars.map((p, i) => (
@@ -96,10 +96,10 @@ export default function SolutionsPage() {
           />
           <ul className="grid gap-4 sm:grid-cols-2">
             {[
-              { t: "Launch a new product", d: "Product Development + B2B or B2C Marketing" },
-              { t: "Scale a B2B pipeline", d: "B2B Marketing + AI Automation for CRM and follow-up" },
+              { t: "Launch a new product", d: "Product Development + Growth Marketing" },
+              { t: "Scale a B2B pipeline", d: "Growth Marketing + AI Automation for CRM and follow-up" },
               { t: "Modernise operations", d: "AI Automation + Product Development for legacy systems" },
-              { t: "Grow a consumer brand", d: "B2C Marketing + automation for retention journeys" },
+              { t: "Grow a consumer brand", d: "Growth Marketing + automation for retention journeys" },
             ].map((x) => (
               <li key={x.t} className="rounded-2xl border border-navy-100 p-6">
                 <h3 className="text-lg font-medium tracking-tight text-navy-900">{x.t}</h3>

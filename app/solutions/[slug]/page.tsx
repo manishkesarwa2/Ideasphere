@@ -97,6 +97,39 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
         </div>
       </section>
 
+      {p.tracks && (
+        <section className="section bg-white" aria-labelledby="tracks-title">
+          <div className="container-site">
+            <SectionHeading
+              id="tracks-title"
+              tone="light"
+              eyebrow="Two tracks"
+              title={
+                <>
+                  B2B or consumer. <span className="text-gradient-dark">Same discipline.</span>
+                </>
+              }
+            />
+            <div className="mt-12 grid gap-5 lg:grid-cols-2">
+              {p.tracks.map((t, i) => (
+                <Reveal key={t.name} delay={i * 80} className="flex flex-col rounded-2xl bg-navy-950 p-8 text-white sm:p-10">
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-electric-300">{t.name}</p>
+                  <h3 className="mt-6 text-3xl font-medium tracking-[-0.03em] sm:text-4xl">{t.promise}</h3>
+                  <p className="mt-3 text-navy-200">For {t.for}.</p>
+                  <ul className="mt-8 flex flex-wrap gap-2">
+                    {t.focus.map((f) => (
+                      <li key={f} className="rounded-md bg-white/[0.07] px-3 py-1.5 text-sm text-navy-100">
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Problems */}
       <section className="section bg-white" aria-labelledby="problems-title">
         <div className="container-site">

@@ -34,22 +34,17 @@ export const solutionsNav: NavItem[] = [
   {
     href: "/solutions/ai-automation",
     label: "AI Automation",
-    description: "AI agents, workflow automation and intelligent operations.",
+    description: "AI agents and workflows that run the busywork.",
   },
   {
     href: "/solutions/product-development",
     label: "Product Development",
-    description: "SaaS, AI applications, web and mobile products.",
+    description: "SaaS, AI apps and MVPs, from idea to launch.",
   },
   {
-    href: "/solutions/b2b-marketing",
-    label: "B2B Marketing",
-    description: "Demand generation, LinkedIn, SEO and GEO for B2B.",
-  },
-  {
-    href: "/solutions/b2c-marketing",
-    label: "B2C Marketing",
-    description: "Performance marketing, social and brand growth.",
+    href: "/solutions/growth-marketing",
+    label: "Growth Marketing",
+    description: "Pipeline for B2B. Customers for consumer brands.",
   },
 ];
 
@@ -67,11 +62,7 @@ export const mainNav: NavItem[] = [
 /* Service pillars                                                            */
 /* -------------------------------------------------------------------------- */
 
-export type PillarSlug =
-  | "ai-automation"
-  | "product-development"
-  | "b2b-marketing"
-  | "b2c-marketing";
+export type PillarSlug = "ai-automation" | "product-development" | "growth-marketing";
 
 export type Pillar = {
   slug: PillarSlug;
@@ -82,7 +73,7 @@ export type Pillar = {
   summary: string;
   intro: string;
   icon: IconName;
-  accent: "electric" | "violet" | "cyan" | "indigo";
+  accent: "electric" | "violet" | "cyan";
   cta: string;
   /** Value sent to the contact form's "service" field */
   serviceValue: string;
@@ -94,6 +85,8 @@ export type Pillar = {
   outcomes: string[];
   faqs: { q: string; a: string }[];
   related: PillarSlug[];
+  /** Optional sub-tracks, e.g. B2B and consumer growth */
+  tracks?: { name: string; promise: string; for: string; focus: string[] }[];
 };
 
 export const pillars: Pillar[] = [
@@ -102,9 +95,8 @@ export const pillars: Pillar[] = [
     verb: "Automate",
     name: "AI Automation & Intelligent Agents",
     shortName: "AI Automation",
-    keyMessage: "Make your business smarter. Automate what slows you down.",
-    summary:
-      "We design AI agents and automated workflows that take repetitive work off your team, connect your systems and help you operate with more speed and accuracy.",
+    keyMessage: "Automate what slows you down.",
+    summary: "AI agents and workflows that take repetitive work off your team and connect your systems.",
     intro:
       "Most businesses don't need another chatbot. They need the work that slows them down, such as data entry, follow-ups, document handling and hand-offs between tools, to happen reliably without someone chasing it. We start with your processes, find where AI and automation create real leverage, and build systems your team can trust.",
     icon: "workflow",
@@ -212,16 +204,15 @@ export const pillars: Pillar[] = [
         a: "We add human review where the stakes are high, log every run, monitor for failures and test against real examples before anything goes live.",
       },
     ],
-    related: ["product-development", "b2b-marketing"],
+    related: ["product-development", "growth-marketing"],
   },
   {
     slug: "product-development",
     verb: "Build",
     name: "Digital Product & Software Development",
     shortName: "Product Development",
-    keyMessage: "From idea to launch, we build digital products designed for the future.",
-    summary:
-      "We help founders and businesses turn ideas into working SaaS platforms, AI-powered applications and custom software, from product strategy and UX through to launch.",
+    keyMessage: "Ideas into intelligent products.",
+    summary: "SaaS platforms, AI applications and custom software, from first idea to launch and beyond.",
     intro:
       "Good products start with a clear problem and a focused first version. We bring product strategy, design and engineering together so you can validate quickly, launch with confidence and build a foundation that scales as your business grows.",
     icon: "layers",
@@ -334,185 +325,95 @@ export const pillars: Pillar[] = [
         a: "Yes. We identify where AI genuinely improves the user experience, such as search, recommendations, document understanding or assistants, and integrate it with appropriate safeguards.",
       },
     ],
-    related: ["ai-automation", "b2b-marketing"],
+    related: ["ai-automation", "growth-marketing"],
   },
   {
-    slug: "b2b-marketing",
+    slug: "growth-marketing",
     verb: "Grow",
-    name: "B2B Marketing & Growth",
-    shortName: "B2B Marketing",
-    keyMessage: "Turn your expertise into visibility, qualified opportunities, and customers.",
+    name: "Growth Marketing",
+    shortName: "Growth Marketing",
+    keyMessage: "Turn attention into customers.",
     summary:
-      "We help SaaS, technology and professional service businesses build predictable demand through LinkedIn, SEO and GEO, content, marketing automation and conversion optimisation.",
+      "Demand generation for B2B companies and customer acquisition for consumer brands, measured in pipeline and revenue.",
     intro:
-      "B2B buyers research long before they speak to sales. We help you show up where they look, including search engines and AI answer engines, communicate your expertise clearly and turn interest into qualified conversations, with the automation and reporting to make growth repeatable.",
-    icon: "target",
+      "Whether you sell to businesses or to consumers, growth comes from the same few things: a sharp message, the right channels and a journey with no friction. We plan, create and run it, and connect it to your CRM so every rupee is accountable.",
+    icon: "chart",
     accent: "cyan",
     cta: "Grow Your Business",
-    serviceValue: "b2b-marketing",
+    serviceValue: "growth-marketing",
     seo: {
-      title: "B2B Marketing, Lead Generation & GEO Services",
+      title: "Growth Marketing for B2B & Consumer Brands: SEO, GEO, LinkedIn, Ads",
       description:
-        "B2B demand generation for SaaS, technology and professional services firms: LinkedIn marketing, SEO and Generative Engine Optimization, content, email and marketing automation.",
+        "B2B demand generation and consumer growth marketing: LinkedIn, SEO and Generative Engine Optimization, Google and Meta ads, local SEO, content, CRO and marketing automation.",
     },
     audience: [
-      "SaaS companies",
-      "Technology companies",
-      "IT consulting firms",
-      "Professional service businesses",
-      "B2B startups",
+      "SaaS and technology companies",
+      "IT consulting and professional services firms",
+      "E-commerce and retail brands",
+      "Local, education and lifestyle businesses",
+    ],
+    tracks: [
+      {
+        name: "B2B growth",
+        promise: "Predictable pipeline.",
+        for: "SaaS, technology, IT consulting and professional services",
+        focus: ["Positioning & ICP", "LinkedIn & founder-led content", "SEO & GEO", "Lead generation & nurture", "Sales enablement"],
+      },
+      {
+        name: "Consumer growth",
+        promise: "Profitable customers.",
+        for: "E-commerce, retail, local, education and lifestyle brands",
+        focus: ["Google & Meta ads", "Social & content", "Local SEO", "Conversion optimisation", "Retention journeys"],
+      },
     ],
     problems: [
-      {
-        title: "Lack of qualified leads",
-        body: "Pipeline depends on referrals and founder networks, which makes growth unpredictable.",
-      },
-      {
-        title: "Poor digital visibility",
-        body: "Buyers searching for your expertise, including on AI assistants, find your competitors instead.",
-      },
-      {
-        title: "Content without results",
-        body: "You publish, but it doesn't reach decision-makers or connect to pipeline.",
-      },
-      {
-        title: "Marketing and sales out of sync",
-        body: "Leads go cold because there's no consistent nurture, scoring or hand-off process.",
-      },
+      { title: "Unpredictable pipeline", body: "Growth depends on referrals and the founder's network." },
+      { title: "Invisible online", body: "Buyers searching on Google or AI assistants find competitors first." },
+      { title: "Rising acquisition costs", body: "Ad spend goes up, customers and revenue don't follow." },
+      { title: "One-time buyers", body: "Customers buy once and never hear from you again." },
     ],
     services: [
-      { title: "B2B demand generation", body: "Integrated programmes that build awareness and convert it into pipeline.", icon: "chart" },
-      { title: "LinkedIn marketing", body: "Founder and company presence, content and campaigns that reach the right decision-makers.", icon: "users" },
-      { title: "Lead generation", body: "Targeted campaigns, offers and landing pages designed to attract qualified opportunities.", icon: "target" },
-      {
-        title: "SEO & Generative Engine Optimization (GEO)",
-        body: "Make your expertise discoverable in search engines and in AI answer engines such as ChatGPT, Perplexity and Google AI Overviews.",
-        icon: "search",
-      },
-      { title: "Content marketing", body: "Thought leadership, guides and case-led content written for buyers, not algorithms.", icon: "document" },
-      { title: "Marketing automation", body: "Lead capture, scoring, nurture and CRM workflows that keep prospects engaged.", icon: "workflow" },
-      { title: "Email marketing", body: "Segmented campaigns and sequences that build trust over long buying cycles.", icon: "mail" },
-      { title: "Sales enablement", body: "Pitch materials, case narratives and tools that help your sales team close.", icon: "briefcase" },
-      { title: "Conversion optimisation", body: "Improve website and landing page conversion with research, testing and clear messaging.", icon: "gauge" },
+      { title: "Positioning & messaging", body: "A clear story about who you serve and why you win.", icon: "compass" },
+      { title: "LinkedIn & content", body: "Founder and company content that reaches decision-makers.", icon: "users" },
+      { title: "SEO & GEO", body: "Visibility in search and in AI answers from ChatGPT, Perplexity and Google.", icon: "search" },
+      { title: "Lead generation", body: "Offers, landing pages and campaigns that attract qualified buyers.", icon: "target" },
+      { title: "Google & Meta ads", body: "Performance campaigns optimised for cost per customer, not clicks.", icon: "chart" },
+      { title: "Social media & creative", body: "Platform-native content and short-form video that builds a brand.", icon: "camera" },
+      { title: "Local SEO", body: "Google Business Profile, location pages and reviews that win nearby customers.", icon: "pin" },
+      { title: "Marketing automation & email", body: "Nurture, retention and win-back journeys connected to your CRM.", icon: "workflow" },
+      { title: "Conversion optimisation", body: "Better landing pages, product pages and checkouts through testing.", icon: "gauge" },
     ],
     approach: [
-      { title: "Positioning & ICP", body: "Clarify who you serve, the problems you solve and why buyers should choose you." },
-      { title: "Channel strategy", body: "Choose the few channels most likely to reach your buyers and plan the programme." },
-      { title: "Execute & automate", body: "Launch content and campaigns with automation connecting marketing to sales." },
-      { title: "Measure & optimise", body: "Report on pipeline, not vanity metrics, and improve what works." },
+      { title: "Diagnose", body: "Audit positioning, channels, funnel and tracking." },
+      { title: "Plan", body: "Pick the few channels and offers most likely to work." },
+      { title: "Launch & test", body: "Run structured experiments with clear success criteria." },
+      { title: "Scale", body: "Double down on what works and automate the follow-up." },
     ],
     outcomes: [
-      "More qualified conversations with the right buyers",
-      "Stronger visibility in search and AI answers",
-      "A repeatable, measurable demand engine",
-      "Better alignment between marketing and sales",
+      "More qualified conversations",
+      "Lower, better-understood acquisition costs",
+      "Visibility in search and AI answers",
+      "Customers who come back",
     ],
     faqs: [
+      {
+        q: "Do you work with both B2B and consumer businesses?",
+        a: "Yes. Growth Marketing has two tracks: B2B growth for SaaS, technology and professional services firms, and consumer growth for e-commerce, retail, local, education and lifestyle brands. The principles are shared; the channels differ.",
+      },
       {
         q: "What is Generative Engine Optimization (GEO)?",
-        a: "GEO is the practice of making your content easy for AI answer engines, such as ChatGPT, Perplexity and Google AI Overviews, to understand, trust and cite. It builds on SEO with clear structure, factual answers, structured data and authoritative content.",
-      },
-      {
-        q: "Which B2B businesses do you work with?",
-        a: "We focus on SaaS companies, technology companies, IT consulting firms, professional service businesses and B2B startups.",
-      },
-      {
-        q: "Do you only run LinkedIn campaigns?",
-        a: "No. LinkedIn is often important for B2B, but we plan across SEO, GEO, content, email and automation based on where your buyers actually spend time.",
-      },
-      {
-        q: "How do you measure B2B marketing?",
-        a: "We agree on pipeline-focused metrics up front, such as qualified leads, meetings booked and opportunity value, and connect reporting to your CRM where possible.",
-      },
-    ],
-    related: ["ai-automation", "b2c-marketing"],
-  },
-  {
-    slug: "b2c-marketing",
-    verb: "Grow",
-    name: "B2C Marketing & Growth",
-    shortName: "B2C Marketing",
-    keyMessage: "Reach the right customers, build stronger brands, and grow revenue.",
-    summary:
-      "We help e-commerce, retail, local and consumer brands acquire and retain customers through performance marketing, social media, local SEO, content and conversion optimisation.",
-    intro:
-      "Consumer growth comes from a strong brand, the right audience and a buying journey with as little friction as possible. We combine creative, media and data so every campaign is tied to customers acquired and revenue earned, and we help you keep the customers you win.",
-    icon: "megaphone",
-    accent: "indigo",
-    cta: "Grow Your Brand",
-    serviceValue: "b2c-marketing",
-    seo: {
-      title: "B2C Performance Marketing, Social Media & Local SEO",
-      description:
-        "Ideasphere helps e-commerce, retail, local and consumer brands grow with Google and Meta advertising, social media marketing, local SEO, content, CRO and retention campaigns.",
-    },
-    audience: [
-      "E-commerce businesses",
-      "Retail brands",
-      "Local businesses",
-      "Consumer startups",
-      "Education and lifestyle brands",
-    ],
-    problems: [
-      {
-        title: "Inefficient customer acquisition",
-        body: "Ad spend rises while results stay flat, and it's unclear which channels actually drive sales.",
-      },
-      {
-        title: "A brand that blends in",
-        body: "Your products are good, but your brand and content don't stand out in a crowded feed.",
-      },
-      {
-        title: "Local customers can't find you",
-        body: "Nearby customers searching for what you offer find competitors on maps and search.",
-      },
-      {
-        title: "One-time buyers",
-        body: "Customers buy once and don't return because there's no retention journey.",
-      },
-    ],
-    services: [
-      { title: "Social media marketing", body: "Platform-native content and community management that builds an engaged audience.", icon: "chat" },
-      { title: "Performance marketing", body: "Full-funnel paid campaigns planned and optimised around cost per acquisition and revenue.", icon: "chart" },
-      { title: "Google & Meta advertising", body: "Search, Shopping, Performance Max, Facebook and Instagram campaigns with disciplined testing.", icon: "target" },
-      { title: "Local SEO", body: "Google Business Profile, local content and reviews strategy to win nearby customers.", icon: "pin" },
-      { title: "Brand strategy", body: "Positioning, messaging and visual direction that make your brand recognisable.", icon: "compass" },
-      { title: "Content creation", body: "Photography direction, short-form video and copy that performs across channels.", icon: "camera" },
-      { title: "Customer acquisition", body: "Offers, funnels and landing pages that turn attention into first purchases.", icon: "users" },
-      { title: "Conversion rate optimisation", body: "Improve product pages, checkout and landing pages using data and testing.", icon: "gauge" },
-      { title: "Customer retention campaigns", body: "Email, WhatsApp and loyalty journeys that bring customers back.", icon: "refresh" },
-    ],
-    approach: [
-      { title: "Audit & audience", body: "Review your brand, channels, funnel and data to find the biggest growth levers." },
-      { title: "Creative & offer", body: "Develop the messages, creative and offers most likely to resonate." },
-      { title: "Launch & test", body: "Run structured experiments across channels with clear success criteria." },
-      { title: "Scale & retain", body: "Scale what works and build journeys that grow customer lifetime value." },
-    ],
-    outcomes: [
-      "Lower, better-understood acquisition costs",
-      "A more distinctive, consistent brand",
-      "More customers from local and organic search",
-      "Higher repeat purchase and retention",
-    ],
-    faqs: [
-      {
-        q: "Which consumer businesses do you work with?",
-        a: "We work with e-commerce businesses, retail brands, local businesses, consumer startups and education and lifestyle brands.",
+        a: "GEO makes your content easy for AI answer engines such as ChatGPT, Perplexity and Google AI Overviews to understand, trust and cite. It builds on SEO with clear structure, factual answers and structured data.",
       },
       {
         q: "Do you manage ad budgets on Google and Meta?",
-        a: "Yes. We plan, launch and optimise campaigns on Google and Meta platforms. Ad spend is paid directly by you to the platforms, separately from our fees.",
+        a: "Yes. We plan, launch and optimise campaigns. Ad spend is paid directly by you to the platforms, separately from our fees.",
       },
       {
-        q: "Can you help a local business get found online?",
-        a: "Yes. Local SEO, including your Google Business Profile, location pages and reviews strategy, is one of the most cost-effective ways for local businesses to win customers.",
-      },
-      {
-        q: "Do you create content as well as run campaigns?",
-        a: "Yes. We combine brand strategy, content creation and media so creative and campaigns are planned together.",
+        q: "How do you measure results?",
+        a: "We agree pipeline or revenue metrics up front, such as qualified leads, meetings booked, cost per customer and repeat purchase rate, and connect reporting to your CRM where possible.",
       },
     ],
-    related: ["b2b-marketing", "product-development"],
+    related: ["ai-automation", "product-development"],
   },
 ];
 
@@ -563,21 +464,21 @@ export const challenges: { title: string; fix: string; body: string; icon: IconN
     fix: "Clear positioning, the right two or three channels and automated follow-up.",
     body: "Pipeline relies on referrals, so growth is unpredictable quarter to quarter.",
     icon: "target",
-    pillar: "b2b-marketing",
+    pillar: "growth-marketing",
   },
   {
     title: "Poor digital visibility",
     fix: "Search and AI-answer optimisation built on content buyers actually need.",
     body: "Customers searching, on Google or AI assistants, find your competitors first.",
     icon: "search",
-    pillar: "b2b-marketing",
+    pillar: "growth-marketing",
   },
   {
     title: "Inefficient customer acquisition",
     fix: "Measurement first, then disciplined creative and channel testing.",
     body: "Marketing spend grows, but customers acquired and revenue don't keep pace.",
     icon: "chart",
-    pillar: "b2c-marketing",
+    pillar: "growth-marketing",
   },
 ];
 
@@ -638,7 +539,7 @@ export const audiences: { title: string; body: string; icon: IconName; href: str
     title: "Consumer brands",
     body: "Scale digitally with performance marketing, social, content and retention.",
     icon: "megaphone",
-    href: "/solutions/b2c-marketing",
+    href: "/solutions/growth-marketing",
   },
 ];
 
@@ -689,7 +590,7 @@ export const industries: {
     summary:
       "For software and technology companies that need to ship faster, add AI to their products and build predictable B2B pipeline.",
     challenges: ["Roadmaps that outpace engineering capacity", "Adding AI features safely", "Long, competitive B2B sales cycles"],
-    pillars: ["product-development", "ai-automation", "b2b-marketing"],
+    pillars: ["product-development", "ai-automation", "growth-marketing"],
   },
   {
     id: "professional-services",
@@ -698,7 +599,7 @@ export const industries: {
     summary:
       "For consultancies, agencies and advisory firms that sell expertise and need visibility, qualified leads and efficient delivery operations.",
     challenges: ["Pipeline dependent on referrals", "Expertise not visible online or in AI answers", "Manual proposal and reporting work"],
-    pillars: ["b2b-marketing", "ai-automation"],
+    pillars: ["growth-marketing", "ai-automation"],
   },
   {
     id: "ecommerce-retail",
@@ -707,7 +608,7 @@ export const industries: {
     summary:
       "For online stores and retail brands that want profitable customer acquisition, higher conversion and stronger retention.",
     challenges: ["Rising acquisition costs", "Cart and checkout drop-off", "Manual order and inventory operations"],
-    pillars: ["b2c-marketing", "ai-automation", "product-development"],
+    pillars: ["growth-marketing", "ai-automation", "product-development"],
   },
   {
     id: "education-lifestyle",
@@ -716,7 +617,7 @@ export const industries: {
     summary:
       "For education providers and lifestyle brands that build communities, run enrolment or membership journeys and grow through content.",
     challenges: ["Lead-to-enrolment conversion", "Content that doesn't drive action", "Manual admissions and follow-ups"],
-    pillars: ["b2c-marketing", "ai-automation", "product-development"],
+    pillars: ["growth-marketing", "ai-automation", "product-development"],
   },
   {
     id: "local-businesses",
@@ -725,7 +626,7 @@ export const industries: {
     summary:
       "For clinics, studios, service providers and multi-location businesses that win customers through local search and referrals.",
     challenges: ["Low visibility on maps and local search", "Missed enquiries and slow follow-up", "Booking and admin handled by hand"],
-    pillars: ["b2c-marketing", "ai-automation"],
+    pillars: ["growth-marketing", "ai-automation"],
   },
   {
     id: "established-businesses",
@@ -799,7 +700,7 @@ export const work: WorkItem[] = [
     summary:
       "Placeholder for a verified client engagement. Add the client name (with permission), challenge, solution and measured results.",
     capabilities: [],
-    pillars: ["b2b-marketing", "b2c-marketing"],
+    pillars: ["growth-marketing"],
   },
 ];
 
@@ -824,20 +725,20 @@ export const insightTopics: { title: string; summary: string; category: string; 
   {
     title: "Generative Engine Optimization: getting cited by AI answer engines",
     summary: "What changes, and what doesn't, when buyers research with AI assistants.",
-    category: "B2B Marketing",
-    pillar: "b2b-marketing",
+    category: "Growth Marketing",
+    pillar: "growth-marketing",
   },
   {
     title: "Building a B2B pipeline that doesn't depend on referrals",
     summary: "The few channels and systems that make demand predictable.",
-    category: "B2B Marketing",
-    pillar: "b2b-marketing",
+    category: "Growth Marketing",
+    pillar: "growth-marketing",
   },
   {
     title: "Local SEO essentials for service and retail businesses",
     summary: "The fundamentals that help nearby customers find and choose you.",
-    category: "B2C Marketing",
-    pillar: "b2c-marketing",
+    category: "Growth Marketing",
+    pillar: "growth-marketing",
   },
   {
     title: "Modernising legacy software without stopping the business",
@@ -854,8 +755,7 @@ export const insightTopics: { title: string; summary: string; category: string; 
 export const serviceOptions: { value: string; label: string }[] = [
   { value: "ai-automation", label: "AI Automation & Intelligent Agents" },
   { value: "product-development", label: "Digital Product & Software Development" },
-  { value: "b2b-marketing", label: "B2B Marketing & Growth" },
-  { value: "b2c-marketing", label: "B2C Marketing & Growth" },
+  { value: "growth-marketing", label: "Growth Marketing (B2B or consumer)" },
   { value: "not-sure", label: "Not sure yet, I'd like advice" },
   { value: "partnership", label: "Partnership" },
   { value: "other", label: "Something else" },
@@ -878,7 +778,9 @@ export const legacyInterestMap: Record<string, string> = {
   "product-development": "product-development",
   "ai-product": "product-development",
   "product-design": "product-development",
-  growth: "b2b-marketing",
+  growth: "growth-marketing",
+  "b2b-marketing": "growth-marketing",
+  "b2c-marketing": "growth-marketing",
   "co-building": "partnership",
   partnership: "partnership",
   other: "other",
@@ -927,38 +829,21 @@ export const useCases: Record<PillarSlug, { title: string; body: string; stack: 
       stack: "Web app · Integrations · Cloud",
     },
   ],
-  "b2b-marketing": [
+  "growth-marketing": [
     {
-      title: "Founder-led LinkedIn programme",
-      body: "A positioning workshop, an editorial calendar and ghostwritten posts that build the founder's authority with the right buyers.",
-      stack: "LinkedIn · Content · CRM",
+      title: "B2B pipeline engine",
+      body: "Positioning, a LinkedIn programme, landing pages and nurture sequences, all connected to your CRM and reported in qualified meetings.",
+      stack: "LinkedIn · Email · CRM",
     },
     {
-      title: "Search and AI-answer visibility",
-      body: "Technical SEO, structured content and comparison pages that help Google and AI assistants understand and cite your expertise.",
+      title: "Search & AI-answer visibility",
+      body: "Technical SEO, structured content and comparison pages that Google and AI assistants understand and cite.",
       stack: "SEO · GEO · Schema",
     },
     {
-      title: "Pipeline engine",
-      body: "Offers, landing pages and nurture sequences connected to your CRM, so marketing reports in qualified meetings, not clicks.",
-      stack: "Landing pages · Email · Automation",
-    },
-  ],
-  "b2c-marketing": [
-    {
-      title: "Paid acquisition reset",
-      body: "Account restructure, creative testing framework and measurement setup across Google and Meta, focused on profitable acquisition.",
+      title: "Consumer acquisition reset",
+      body: "Restructured Google and Meta accounts, a creative testing rhythm and clean measurement, focused on profitable customers.",
       stack: "Google Ads · Meta · GA4",
-    },
-    {
-      title: "Local demand programme",
-      body: "Google Business Profile optimisation, location pages and a review strategy that wins customers searching nearby.",
-      stack: "Local SEO · Reviews · Maps",
-    },
-    {
-      title: "Retention journeys",
-      body: "Welcome, post-purchase and win-back journeys across email and WhatsApp that bring customers back.",
-      stack: "Email · WhatsApp · CRM",
     },
   ],
 };
@@ -997,7 +882,7 @@ export const startingPoints: {
     for: "B2B and consumer businesses whose growth has plateaued",
     body: "We audit positioning, channels, funnel and tracking, then hand you a focused 90-day plan with the few moves that matter most.",
     outputs: ["Channel and funnel audit", "Positioning recommendations", "90-day growth plan"],
-    href: "/contact?service=b2b-marketing",
+    href: "/contact?service=growth-marketing",
   },
 ];
 

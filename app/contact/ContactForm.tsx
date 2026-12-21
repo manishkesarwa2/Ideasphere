@@ -32,7 +32,8 @@ export default function ContactForm() {
   useEffect(() => {
     const service = searchParams.get("service");
     const legacy = searchParams.get("interest");
-    const value = service && validServices.has(service) ? service : legacy ? legacyInterestMap[legacy] : "";
+    const raw = service || legacy || "";
+    const value = validServices.has(raw) ? raw : legacyInterestMap[raw] || "";
     if (value) setForm((f) => ({ ...f, service: value }));
   }, [searchParams]);
 
