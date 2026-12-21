@@ -1,137 +1,101 @@
-import { contactInfo } from "@/data/content";
 import { Suspense } from "react";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import Icon from "@/components/ui/Icon";
+import JsonLd from "@/components/ui/JsonLd";
+import { company } from "@/data/site";
+import { absoluteUrl, organizationId, pageMetadata } from "@/lib/seo";
 import ContactForm from "./ContactForm";
+
+export const metadata = pageMetadata({
+  title: "Contact Us: Let's Talk About Your Business",
+  description:
+    "Tell us about your business challenge. Ideasphere helps with AI automation, product and software development, and B2B and B2C marketing. We respond within one business day.",
+  path: "/contact",
+});
+
+const nextSteps = [
+  { title: "We review your challenge", body: "We read every enquiry and reply within one business day." },
+  { title: "A focused conversation", body: "A short call to understand your goals, constraints and what success looks like." },
+  { title: "A clear recommendation", body: "We suggest an approach, scope and next steps, with no obligation." },
+];
 
 export default function ContactPage() {
   return (
-    <div className="bg-dark-900">
-      {/* Hero Section */}
-      <section className="bg-dark-pattern py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Get In <span className="gradient-text">Touch</span>
-          </h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Have a product idea? Let&apos;s talk about how we can design, build, and
-            scale it together
-          </p>
-        </div>
-      </section>
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          url: absoluteUrl("/contact"),
+          name: "Contact Ideasphere",
+          about: { "@id": organizationId },
+        }}
+      />
+      <section className="bg-hero relative overflow-hidden">
+        <div className="bg-grid absolute inset-0" aria-hidden="true" />
+        <div className="container-site relative grid gap-12 pb-20 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-16 lg:pb-28">
+          <div className="lg:col-span-5">
+            <Breadcrumbs items={[{ name: "Contact", path: "/contact" }]} />
+            <p className="eyebrow text-electric-300">
+              <span className="h-px w-6 bg-electric-400" aria-hidden="true" />
+              Let&apos;s talk
+            </p>
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.08] text-white sm:text-5xl">
+              Have a business challenge? <span className="text-gradient">Let&apos;s solve it together.</span>
+            </h1>
+            <p className="mt-6 text-lg leading-relaxed text-navy-200">
+              Whether you want to build a product, automate your operations or grow your customer base, tell us where you are and where you want to be.
+            </p>
 
-      {/* Contact Form & Info */}
-      <section className="py-16 bg-dark-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12">
-            {/* Contact Information */}
-            <div>
-              <h2 className="text-3xl font-bold text-white mb-6">
-                Let&apos;s Build Something Amazing
-              </h2>
-              <p className="text-lg text-gray-300 mb-8">
-                Whether you have a product idea, need a development partner, or
-                want to explore a co-build — we&apos;d love to hear from you.
+            <ol className="mt-10 space-y-6">
+              {nextSteps.map((s, i) => (
+                <li key={s.title} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 font-display text-sm font-semibold text-white">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h2 className="font-sans text-base font-semibold text-white">{s.title}</h2>
+                    <p className="mt-1 text-sm leading-relaxed text-navy-200">{s.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-10 space-y-3 border-t border-white/10 pt-8 text-navy-100">
+              <a href={`mailto:${company.email}`} className="flex items-center gap-3 hover:text-white">
+                <Icon name="mail" className="h-5 w-5 text-electric-300" />
+                {company.email}
+              </a>
+              <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3 hover:text-white">
+                <Icon name="phone" className="h-5 w-5 text-electric-300" />
+                {company.phone}
+              </a>
+              <p className="flex items-center gap-3">
+                <Icon name="pin" className="h-5 w-5 text-electric-300" />
+                {company.city}, {company.country}
               </p>
-
-              {/* Contact Details */}
-              <div className="space-y-6 mb-8">
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-primary-500/20 rounded-lg flex items-center justify-center text-2xl border border-primary-500/50">
-                    📧
-                  </div>
-                  <div className="ml-4">
-                    <h3 className="font-semibold text-white">Email</h3>
-                    <a
-                      href={`mailto:${contactInfo.email}`}
-                      className="text-primary-400 hover:underline"
-                    >
-                      {contactInfo.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-primary-500/20 rounded-lg flex items-center justify-center text-2xl border border-primary-500/50">
-                    📱
-                  </div>
-                  <div className="ml-4">
-                    <h3 className="font-semibold text-white">Phone</h3>
-                    <a
-                      href={`tel:${contactInfo.phone}`}
-                      className="text-primary-400 hover:underline"
-                    >
-                      {contactInfo.phone}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-primary-500/20 rounded-lg flex items-center justify-center text-2xl border border-primary-500/50">
-                    📍
-                  </div>
-                  <div className="ml-4">
-                    <h3 className="font-semibold text-white">Location</h3>
-                    <p className="text-gray-300">{contactInfo.address}</p>
-                  </div>
-                </div>
-                </div>
             </div>
-
-            {/* Contact Form */}
-            <Suspense fallback={
-              <div className="bg-dark-700/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700">
-                <div className="animate-pulse space-y-6">
-                  <div className="h-10 bg-gray-700 rounded"></div>
-                  <div className="h-10 bg-gray-700 rounded"></div>
-                  <div className="h-10 bg-gray-700 rounded"></div>
-                  <div className="h-32 bg-gray-700 rounded"></div>
-                </div>
-              </div>
-            }>
-              <ContactForm />
-            </Suspense>
           </div>
-        </div>
-      </section>
 
-      {/* FAQ or Additional Info */}
-      <section className="py-16 bg-dark-pattern">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              What Happens Next?
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-dark-700/50 backdrop-blur-sm p-8 rounded-xl text-center border border-gray-700 glass glass-shine">
-              <div className="text-5xl mb-4">📝</div>
-              <h3 className="text-xl font-bold text-white mb-3">
-                1. Initial Consultation
-              </h3>
-              <p className="text-gray-300">
-                We&apos;ll schedule a call to understand your needs, goals, and vision
-              </p>
-            </div>
-            <div className="bg-dark-700/50 backdrop-blur-sm p-8 rounded-xl text-center border border-gray-700 glass glass-shine">
-              <div className="text-5xl mb-4">🎯</div>
-              <h3 className="text-xl font-bold text-white mb-3">
-                2. Proposal & Plan
-              </h3>
-              <p className="text-gray-300">
-                We&apos;ll create a tailored proposal with scope, timeline, and investment
-              </p>
-            </div>
-            <div className="bg-dark-700/50 backdrop-blur-sm p-8 rounded-xl text-center border border-gray-700 glass glass-shine">
-              <div className="text-5xl mb-4">🚀</div>
-              <h3 className="text-xl font-bold text-white mb-3">
-                3. Let&apos;s Build
-              </h3>
-              <p className="text-gray-300">
-                Once aligned, we kick off discovery and start building your product
-              </p>
+          <div className="lg:col-span-7">
+            <div className="rounded-[24px] bg-white p-6 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-10">
+              <Suspense fallback={<div className="h-[560px] animate-pulse rounded-xl bg-mist-100" />}>
+                <ContactHeading />
+                <ContactForm />
+              </Suspense>
             </div>
           </div>
         </div>
       </section>
+    </>
+  );
+}
+
+function ContactHeading() {
+  return (
+    <div className="mb-8">
+      <h2 className="text-2xl font-semibold text-navy-900">Tell us about your business</h2>
+      <p className="mt-1.5 text-navy-500">It takes about two minutes. Prefer a call? Mention it in your message and we&apos;ll schedule a consultation.</p>
     </div>
   );
 }

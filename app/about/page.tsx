@@ -1,172 +1,148 @@
-import { Metadata } from "next";
-import Link from "next/link";
+import ButtonLink from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
+import Reveal from "@/components/ui/Reveal";
+import SectionHeading from "@/components/ui/SectionHeading";
+import PageHero from "@/components/sections/PageHero";
+import CTASection from "@/components/sections/CTASection";
+import HeroVisual from "@/components/visuals/HeroVisual";
+import { company, differentiators, pillars } from "@/data/site";
+import type { IconName } from "@/components/ui/Icon";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Ideasphere - Product Studio | Delhi, India",
-  description: "Ideasphere is a Product Studio that designs, builds, and scales digital products. Learn about our team, mission, and approach.",
-};
+export const metadata = pageMetadata({
+  title: "About Us: AI-Powered Business Transformation & Growth Studio",
+  description:
+    "Ideasphere is an AI-powered business transformation and growth studio based in Delhi, India, helping startups, SMBs and established organisations use AI, software, automation and marketing to build better businesses.",
+  path: "/about",
+});
+
+const values: { title: string; body: string; icon: IconName }[] = [
+  { title: "Intelligent", body: "We think before we build, and use AI where it genuinely makes a business better.", icon: "spark" },
+  { title: "Trustworthy", body: "We are honest about what will work, transparent about progress and careful with your data.", icon: "shield" },
+  { title: "Results-oriented", body: "Success is measured in business outcomes, not hours logged or features shipped.", icon: "target" },
+  { title: "Forward-looking", body: "We help clients prepare for where technology and customers are heading next.", icon: "compass" },
+];
 
 export default function AboutPage() {
   return (
-    <div className="bg-dark-900">
-      {/* Hero Section */}
-      <section className="bg-dark-pattern py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            About <span className="gradient-text">Ideasphere</span>
-          </h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            We&apos;re a Product Studio that designs, builds, and scales digital products
-            for startups and businesses across India and beyond.
-          </p>
-        </div>
-      </section>
-
-      {/* Mission & Vision */}
-      <section className="py-16 bg-dark-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12">
-            <div className="bg-gradient-to-br from-primary-500/10 to-dark-700 p-8 rounded-2xl border border-gray-700">
-              <div className="text-4xl mb-4">🎯</div>
-              <h2 className="text-2xl font-bold text-white mb-4">Our Mission</h2>
-              <p className="text-gray-300 leading-relaxed">
-                To be the product team that startups and businesses trust to turn their
-                ideas into shipped software. We believe great products are built by small,
-                focused teams that care deeply about craft, speed, and outcomes.
-              </p>
-            </div>
-            <div className="bg-gradient-to-br from-accent-500/10 to-dark-700 p-8 rounded-2xl border border-gray-700">
-              <div className="text-4xl mb-4">🌟</div>
-              <h2 className="text-2xl font-bold text-white mb-4">Our Vision</h2>
-              <p className="text-gray-300 leading-relaxed">
-                To become India&apos;s most trusted product studio — known for shipping
-                products that actually work, growing businesses that actually scale, and
-                building ventures that actually matter.
-              </p>
-            </div>
+    <>
+      <PageHero
+        breadcrumbs={[{ name: "About Us", path: "/about" }]}
+        eyebrow="About Ideasphere"
+        title={
+          <>
+            Your strategic technology and <span className="text-gradient">growth partner.</span>
+          </>
+        }
+        intro="We help startups, small and medium businesses and established organisations use AI, software engineering, automation and digital marketing to build better businesses."
+        aside={
+          <div className="mx-auto max-w-[420px]">
+            <HeroVisual />
           </div>
-        </div>
-      </section>
+        }
+      >
+        <ButtonLink href="/contact?type=consultation" size="lg" arrow>
+          Schedule a Consultation
+        </ButtonLink>
+      </PageHero>
 
-      {/* What Makes Us Different */}
-      <section className="py-16 bg-dark-pattern">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Why Work With Us
-            </h2>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              We&apos;re not a dev shop. We&apos;re your product partner.
+      <section className="section bg-white" aria-labelledby="story-title">
+        <div className="container-site grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading id="story-title" tone="light" eyebrow="Our story" title="From product studio to transformation and growth partner." />
+          </div>
+          <div className="space-y-5 text-lg leading-relaxed text-navy-600 lg:col-span-7">
+            <p>
+              Ideasphere began as a digital product studio, designing and building software products for startups and businesses, and launching our own ventures such as TalentMeta.ai.
+            </p>
+            <p>
+              Building products taught us that great software is only half of the story. Businesses also need to operate efficiently and reach the right customers. So we&apos;ve brought AI automation and B2B and B2C marketing together with product development under one roof.
+            </p>
+            <p>
+              Today, Ideasphere is an AI-powered business transformation and growth studio. We work with clients to understand their business challenges, build the right solutions, automate operations and help them acquire customers.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-dark-700/50 backdrop-blur-sm p-8 rounded-xl shadow-sm border border-gray-700 hover:border-primary-500 transition-all glass glass-hover glass-shine">
-              <div className="text-4xl mb-4">🏗️</div>
-              <h3 className="text-xl font-bold text-white mb-3">
-                We Ship, Not Slide
-              </h3>
-              <p className="text-gray-300">
-                No 50-page decks. We ship working software. Weekly demos, continuous
-                delivery, and real users from day one.
-              </p>
-            </div>
-            <div className="bg-dark-700/50 backdrop-blur-sm p-8 rounded-xl shadow-sm border border-gray-700 hover:border-primary-500 transition-all glass glass-hover glass-shine">
-              <div className="text-4xl mb-4">🤖</div>
-              <h3 className="text-xl font-bold text-white mb-3">
-                AI-First Approach
-              </h3>
-              <p className="text-gray-300">
-                We use AI in everything — from development (Copilot, Cursor) to the
-                products we build. This makes us 3x faster.
-              </p>
-            </div>
-            <div className="bg-dark-700/50 backdrop-blur-sm p-8 rounded-xl shadow-sm border border-gray-700 hover:border-primary-500 transition-all glass glass-hover glass-shine">
-              <div className="text-4xl mb-4">🎯</div>
-              <h3 className="text-xl font-bold text-white mb-3">
-                Outcome-Focused
-              </h3>
-              <p className="text-gray-300">
-                We don&apos;t just write code. We care about users, metrics, and business
-                outcomes. Your success is our KPI.
-              </p>
-            </div>
-            <div className="bg-dark-700/50 backdrop-blur-sm p-8 rounded-xl shadow-sm border border-gray-700 hover:border-primary-500 transition-all glass glass-hover glass-shine">
-              <div className="text-4xl mb-4">⚡</div>
-              <h3 className="text-xl font-bold text-white mb-3">
-                Fast Execution
-              </h3>
-              <p className="text-gray-300">
-                MVPs in weeks, not months. We move fast because startups can&apos;t
-                afford to wait. Neither can enterprises.
-              </p>
-            </div>
-            <div className="bg-dark-700/50 backdrop-blur-sm p-8 rounded-xl shadow-sm border border-gray-700 hover:border-primary-500 transition-all glass glass-hover glass-shine">
-              <div className="text-4xl mb-4">🤝</div>
-              <h3 className="text-xl font-bold text-white mb-3">
-                Skin in the Game
-              </h3>
-              <p className="text-gray-300">
-                For select ventures, we take equity instead of fees. When we believe
-                in your idea, we bet on it.
-              </p>
-            </div>
-            <div className="bg-dark-700/50 backdrop-blur-sm p-8 rounded-xl shadow-sm border border-gray-700 hover:border-primary-500 transition-all glass glass-hover glass-shine">
-              <div className="text-4xl mb-4">📚</div>
-              <h3 className="text-xl font-bold text-white mb-3">
-                Knowledge Transfer
-              </h3>
-              <p className="text-gray-300">
-                We don&apos;t create dependency. We document everything, train your team,
-                and ensure you can run independently.
-              </p>
-            </div>
+        </div>
+      </section>
+
+      <section className="section bg-navy-950" aria-labelledby="mission-title">
+        <div className="container-site">
+          <div className="grid gap-10 lg:grid-cols-2">
+            <Reveal className="card-dark p-8 sm:p-10">
+              <p className="eyebrow text-electric-300">Mission</p>
+              <h2 id="mission-title" className="mt-4 text-2xl font-semibold leading-snug text-white sm:text-3xl">
+                To help startups, small and medium businesses and established organisations use AI, software engineering, automation and digital marketing to build better businesses.
+              </h2>
+            </Reveal>
+            <Reveal delay={100} className="card-dark p-8 sm:p-10">
+              <p className="eyebrow text-violet-300">What we stand for</p>
+              <p className="mt-4 font-display text-4xl font-semibold text-white sm:text-5xl">{company.tagline}</p>
+              <ul className="mt-8 grid grid-cols-2 gap-3 text-sm text-navy-200">
+                {pillars.map((p) => (
+                  <li key={p.slug} className="flex items-center gap-2">
+                    <Icon name={p.icon} className="h-4 w-4 text-electric-300" />
+                    {p.shortName}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="py-16 bg-dark-pattern">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Our Values</h2>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              How we think, build, and operate
-            </p>
-          </div>
-          <div className="grid md:grid-cols-4 gap-6">
-            {[
-              { icon: "🚢", value: "Ship It", desc: "Done is better than perfect" },
-              { icon: "🚀", value: "Speed", desc: "Move fast, learn faster" },
-              { icon: "🎨", value: "Craft", desc: "Quality in every detail" },
-              { icon: "📊", value: "Outcomes", desc: "Measure what matters" },
-            ].map((item, idx) => (
-              <div key={idx} className="text-center">
-                <div className="text-5xl mb-3">{item.icon}</div>
-                <h3 className="text-xl font-bold text-white mb-2">{item.value}</h3>
-                <p className="text-gray-300">{item.desc}</p>
-              </div>
+      <section className="section bg-mist-50" aria-labelledby="values-title">
+        <div className="container-site">
+          <SectionHeading id="values-title" tone="light" eyebrow="How we work with clients" title="The principles behind every engagement" />
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((v, i) => (
+              <Reveal as="li" key={v.title} delay={i * 60} className="rounded-2xl bg-white p-7 shadow-sm">
+                <Icon name={v.icon} className="h-6 w-6 text-electric-600" />
+                <h3 className="mt-5 text-lg font-semibold text-navy-900">{v.title}</h3>
+                <p className="mt-2 leading-relaxed text-navy-500">{v.body}</p>
+              </Reveal>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section bg-white" aria-labelledby="why-title">
+        <div className="container-site grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading id="why-title" tone="light" eyebrow="Why Ideasphere" title="What makes us different" />
+            <ButtonLink href="/how-we-work" variant="outline-dark" arrow className="mt-8">
+              How we work
+            </ButtonLink>
+          </div>
+          <ul className="divide-y divide-navy-100 border-y border-navy-100 lg:col-span-8">
+            {differentiators.map((d) => (
+              <li key={d.title} className="flex gap-5 py-6">
+                <Icon name={d.icon} className="mt-1 h-6 w-6 shrink-0 text-electric-600" />
+                <div>
+                  <h3 className="text-lg font-semibold text-navy-900">{d.title}</h3>
+                  <p className="mt-1.5 leading-relaxed text-navy-500">{d.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* TODO(content): replace with verified leadership profiles and photos. */}
+      <section className="bg-mist-50 py-16" aria-labelledby="team-title">
+        <div className="container-site">
+          <div className="rounded-2xl border border-dashed border-navy-200 bg-white p-8 sm:p-10">
+            <p className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Placeholder · leadership profiles</p>
+            <h2 id="team-title" className="mt-4 text-2xl font-semibold text-navy-900">
+              The people behind Ideasphere
+            </h2>
+            <p className="mt-2 max-w-2xl text-navy-500">
+              Leadership names, roles, short bios and professional photos will be added here once confirmed. {company.legalName} is based in {company.city}, {company.country}.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 bg-dark-800">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Want to Build With Us?
-          </h2>
-          <p className="text-lg text-gray-300 mb-8">
-            Tell us about your product idea. We&apos;ll show you how to make it real.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block px-8 py-4 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-semibold transition-colors btn-glow"
-          >
-            Start a Project
-          </Link>
-        </div>
-      </section>
-    </div>
+      <CTASection />
+    </>
   );
 }

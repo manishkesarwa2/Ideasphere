@@ -1,382 +1,376 @@
 import Link from "next/link";
-import Image from "next/image";
-import { services, portfolio, workProcess, caseStudies } from "@/data/content";
+import ButtonLink from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
+import Reveal from "@/components/ui/Reveal";
+import SectionHeading from "@/components/ui/SectionHeading";
+import FAQ from "@/components/ui/FAQ";
+import JsonLd from "@/components/ui/JsonLd";
+import HeroVisual from "@/components/visuals/HeroVisual";
+import PillarVisual from "@/components/visuals/PillarVisual";
+import ProcessSteps from "@/components/sections/ProcessSteps";
+import CTASection from "@/components/sections/CTASection";
+import WorkCard from "@/components/sections/WorkCard";
+import {
+  audiences,
+  capabilities,
+  challenges,
+  company,
+  differentiators,
+  pillars,
+  verifiedStats,
+  work,
+} from "@/data/site";
+import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
-export default function Home() {
+export const metadata = pageMetadata({
+  title: "Ideasphere | AI Automation, Product Development & Growth Studio",
+  description:
+    "Ideasphere helps businesses build AI-powered digital products, automate operations and acquire customers. AI automation, SaaS and product development, and B2B and B2C marketing under one roof.",
+  path: "/",
+  absoluteTitle: true,
+});
+
+const homeFaqs = [
+  {
+    q: "What does Ideasphere do?",
+    a: "Ideasphere is an AI-powered business transformation and growth studio. We help businesses build digital products, adopt AI, automate operations and acquire customers through four connected practices: AI Automation & Intelligent Agents, Digital Product & Software Development, B2B Marketing & Growth, and B2C Marketing & Growth.",
+  },
+  {
+    q: "Who does Ideasphere work with?",
+    a: "We work with founders building new products, SaaS companies, small and medium businesses adopting AI, established businesses pursuing digital transformation, B2B companies seeking predictable lead generation, and consumer brands looking to scale digitally.",
+  },
+  {
+    q: "How is Ideasphere different from a development or marketing agency?",
+    a: "We bring technology and growth together. The same partner that builds your product or automates your operations can also help you reach and convert customers, so strategy, engineering and marketing are planned around one set of business outcomes.",
+  },
+  {
+    q: "Where is Ideasphere based?",
+    a: `Ideasphere (${company.legalName}) is based in ${company.city}, ${company.country}.`,
+  },
+  {
+    q: "How do engagements start?",
+    a: "Every engagement starts with a conversation about your business challenge. We then run a short discovery, recommend a plan with scope and timeline, and agree on the outcomes we will measure before any build or campaign begins.",
+  },
+];
+
+export default function HomePage() {
+  const featured = work.find((w) => !w.placeholder);
+
   return (
-    <div className="bg-dark-900">
-      {/* Hero Section */}
-      <section className="relative bg-dark-pattern py-20 md:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-500/10 via-transparent to-accent-500/10"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center animate-fade-in-up">
-            <div className="inline-block px-4 py-2 bg-primary-500/10 border border-primary-500/30 rounded-full text-primary-400 text-sm font-semibold mb-6 glass glass-shine">
-              Product Studio — Delhi, India
-            </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-              We Design, Build & Scale
-              <br />
-              <span className="gradient-text">Digital Products</span>
+    <>
+      <JsonLd data={faqJsonLd(homeFaqs)} />
+
+      {/* 1. Hero ------------------------------------------------------------ */}
+      <section className="bg-hero relative overflow-hidden" aria-labelledby="hero-title">
+        <div className="bg-grid absolute inset-0" aria-hidden="true" />
+        <div className="container-site relative grid items-center gap-12 pb-20 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-28 lg:pt-24">
+          <div className="lg:col-span-7">
+            <p className="eyebrow text-electric-200">
+              <span className="flex gap-1.5" aria-hidden="true">
+                <span className="h-1.5 w-1.5 rounded-full bg-electric-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
+              </span>
+              {company.tagline}
+            </p>
+            <h1
+              id="hero-title"
+              className="mt-6 text-[2.5rem] font-semibold leading-[1.06] text-white sm:text-6xl lg:text-[4rem]"
+            >
+              We help businesses transform ideas into <span className="text-gradient">intelligent products</span> and
+              turn technology into <span className="text-gradient">measurable growth.</span>
             </h1>
-            <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
-              From idea to launch — we build production-ready web apps, AI platforms,
-              and mobile products for startups and businesses.
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-navy-200 sm:text-xl">{company.supporting}</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/contact" size="lg" arrow>
+                Let&apos;s Talk About Your Business
+              </ButtonLink>
+              <ButtonLink href="#solutions" size="lg" variant="secondary">
+                Explore Our Solutions
+              </ButtonLink>
+            </div>
+            <p className="mt-10 text-sm text-navy-300">
+              For founders, SaaS companies, SMBs, established businesses and consumer brands.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/products"
-                className="px-8 py-4 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-semibold transition-all btn-glossy"
-              >
-                See Our Work
-              </Link>
-              <Link
-                href="/contact"
-                className="px-8 py-4 bg-transparent hover:bg-dark-700 text-white border-2 border-primary-500 rounded-lg font-semibold transition-all"
-              >
-                Start a Project
-              </Link>
-            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <HeroVisual />
           </div>
         </div>
       </section>
 
-      {/* Proof Bar */}
-      <section className="py-8 bg-dark-800 border-y border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-3xl font-bold text-primary-400">20+</div>
-              <div className="text-sm text-gray-400">Products Shipped</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-primary-400">10+</div>
-              <div className="text-sm text-gray-400">Industries Served</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-primary-400">100K+</div>
-              <div className="text-sm text-gray-400">End Users</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-primary-400">95%</div>
-              <div className="text-sm text-gray-400">Client Retention</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* What We Do */}
-      <section className="py-16 bg-dark-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Your Product Team,
-                <br />
-                <span className="gradient-text">On Demand</span>
+      {/* 2. Trust & capabilities ---------------------------------------------- */}
+      <section className="border-y border-white/10 bg-navy-950" aria-labelledby="capabilities-title">
+        <div className="container-site py-14">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-3">
+              <h2 id="capabilities-title" className="font-sans text-sm font-semibold uppercase tracking-[0.16em] text-navy-200">
+                Technology and growth capabilities under one roof
               </h2>
-              <p className="text-lg text-gray-300 mb-4">
-                Ideasphere is a <strong className="text-white">Product Studio</strong> that
-                partners with startups and businesses to design, build, and scale digital
-                products.
-              </p>
-              <p className="text-lg text-gray-300 mb-6">
-                We combine deep expertise in AI, full-stack development, product design,
-                and growth strategy to ship products that users love and businesses depend on.
-              </p>
-              <Link
-                href="/about"
-                className="inline-block px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-semibold transition-colors btn-glow"
-              >
-                About Us
-              </Link>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { icon: "💻", label: "Web & Mobile Apps" },
-                { icon: "🤖", label: "AI Products" },
-                { icon: "🎨", label: "Product Design" },
-                { icon: "📈", label: "Growth & Scale" },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-dark-700/50 backdrop-blur-sm rounded-xl p-6 text-center border border-gray-700 hover:border-primary-500 transition-all glass glass-hover glass-shine"
-                >
-                  <div className="text-4xl mb-3">{item.icon}</div>
-                  <p className="text-white font-semibold text-sm">{item.label}</p>
+            <ul className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-4">
+              {capabilities.map((c) => (
+                <li key={c.label} className="bg-navy-950 p-5">
+                  <div className="flex items-center gap-2.5 text-white">
+                    <Icon name={c.icon} className="h-5 w-5 text-electric-300" />
+                    <span className="font-display font-semibold">{c.label}</span>
+                  </div>
+                  <ul className="mt-3 space-y-1.5 text-sm text-navy-200">
+                    {c.items.map((i) => (
+                      <li key={i}>{i}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {verifiedStats.length > 0 && (
+            <dl className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
+              {verifiedStats.map((s) => (
+                <div key={s.label}>
+                  <dt className="text-sm text-navy-200">{s.label}</dt>
+                  <dd className="font-display text-3xl font-semibold text-white">{s.value}</dd>
                 </div>
               ))}
-            </div>
-          </div>
+            </dl>
+          )}
         </div>
       </section>
 
-      {/* Services Section */}
-      <section className="py-16 bg-dark-pattern">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              What We Do
-            </h2>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              End-to-end product capabilities — from first sketch to scale
-            </p>
+      {/* 3. What we do ------------------------------------------------------- */}
+      <section id="solutions" className="section scroll-mt-20 bg-mist-50" aria-labelledby="what-we-do-title">
+        <div className="container-site">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              id="what-we-do-title"
+              tone="light"
+              eyebrow="What we do"
+              title="Four connected practices. One partner for building, automating and growing."
+              intro="Each practice stands on its own. Together, they let us take a business challenge from strategy to software to customers."
+            />
+            <ButtonLink href="/solutions" variant="outline-dark" arrow className="shrink-0 self-start lg:self-auto">
+              All solutions
+            </ButtonLink>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.slice(0, 3).map((service) => (
-              <div
-                key={service.id}
-                className="group bg-dark-800/50 backdrop-blur-sm rounded-xl p-6 shadow-sm hover:shadow-2xl hover:shadow-primary-500/20 transition-all border border-gray-700 hover:border-primary-500 hover:-translate-y-1 glass glass-hover glass-shine"
-              >
-                <div className="text-4xl mb-4">{service.icon}</div>
-                <h3 className="text-xl font-bold text-white mb-3">
-                  {service.title}
-                </h3>
-                <p className="text-gray-300 mb-4">{service.description}</p>
-                <ul className="space-y-2">
-                  {service.features.map((feature, idx) => (
-                    <li key={idx} className="text-sm text-gray-400 flex items-start">
-                      <span className="text-primary-400 mr-2">✓</span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+
+          <div className="mt-14 grid gap-6 md:grid-cols-2">
+            {pillars.map((p, i) => (
+              <Reveal key={p.slug} delay={(i % 2) * 80} as="article" className="card-light lift flex flex-col overflow-hidden">
+                <PillarVisual slug={p.slug} className="m-3 mb-0 aspect-[16/8]" />
+                <div className="flex flex-1 flex-col p-7 sm:p-8">
+                  <p className="eyebrow text-electric-600">
+                    {String(i + 1).padStart(2, "0")} · {p.verb}
+                  </p>
+                  <h3 className="mt-3 text-2xl font-semibold text-navy-900">{p.name}</h3>
+                  <p className="mt-2 font-medium text-navy-700">{p.keyMessage}</p>
+                  <p className="mt-3 leading-relaxed text-navy-500">{p.summary}</p>
+                  <ul className="mt-5 grid gap-2 text-[15px] text-navy-700 sm:grid-cols-2">
+                    {p.services.slice(0, 4).map((s) => (
+                      <li key={s.title} className="flex gap-2">
+                        <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-electric-500" />
+                        {s.title}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-8">
+                    <ButtonLink href={`/solutions/${p.slug}`} arrow>
+                      Explore {p.shortName}
+                    </ButtonLink>
+                    <Link
+                      href={`/contact?service=${p.serviceValue}`}
+                      className="text-sm font-semibold text-navy-700 underline-offset-4 hover:text-electric-600 hover:underline"
+                    >
+                      {p.cta}
+                    </Link>
+                  </div>
+                </div>
+              </Reveal>
             ))}
           </div>
-          <div className="text-center mt-12">
-            <Link
-              href="/services"
-              className="inline-block px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-semibold transition-colors btn-glow"
-            >
-              All Services
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* Portfolio / Work */}
-      <section className="py-16 bg-dark-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Products We&apos;ve Built
-            </h2>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              Real products shipped for real clients — with measurable results
-            </p>
+      {/* 4. Business challenges ---------------------------------------------- */}
+      <section className="section bg-white" aria-labelledby="challenges-title">
+        <div className="container-site grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <SectionHeading
+                id="challenges-title"
+                tone="light"
+                eyebrow="Business challenges we solve"
+                title="We start with the problem, not the technology."
+                intro="Most of the businesses we speak to are dealing with one or more of these. Each maps to a practice that can help."
+              />
+              <ButtonLink href="/contact" arrow className="mt-8">
+                Discuss Your Business Challenge
+              </ButtonLink>
+            </div>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {portfolio.slice(0, 6).map((project) => (
-              <div
-                key={project.id}
-                className="group relative bg-dark-700/50 backdrop-blur-sm rounded-xl border-2 border-gray-700 hover:border-primary-500 transition-all hover:shadow-xl hover:shadow-primary-500/20 hover:-translate-y-1 overflow-hidden glass glass-hover"
-              >
-                <div className="p-6">
-                  <div className="text-sm text-primary-400 font-semibold mb-2">
-                    {project.category}
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-1">
-                    {project.url ? (
-                      <a href={project.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary-400 transition-colors">
-                        {project.name} ↗
-                      </a>
-                    ) : project.name}
-                  </h3>
-                  <p className="text-sm text-gray-500 mb-3">for {project.client}</p>
-                  <p className="text-gray-300 mb-4 text-sm">{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.techStack.map((tech, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2 py-1 bg-dark-800 text-gray-400 rounded text-xs border border-gray-700"
-                      >
-                        {tech}
+          <ul className="divide-y divide-navy-100 border-y border-navy-100 lg:col-span-7">
+            {challenges.map((c, i) => {
+              const p = pillars.find((x) => x.slug === c.pillar)!;
+              return (
+                <Reveal as="li" key={c.title} delay={i * 50}>
+                  <Link
+                    href={`/solutions/${p.slug}`}
+                    className="group flex items-start gap-5 py-7 transition"
+                  >
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-mist-100 text-navy-700 transition group-hover:bg-electric-500 group-hover:text-white">
+                      <Icon name={c.icon} className="h-6 w-6" />
+                    </span>
+                    <span className="flex-1">
+                      <span className="block text-xl font-semibold text-navy-900">{c.title}</span>
+                      <span className="mt-1.5 block leading-relaxed text-navy-500">{c.body}</span>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-electric-600">
+                        How {p.shortName} helps
+                        <Icon name="arrow-right" className="h-4 w-4 transition group-hover:translate-x-0.5" />
                       </span>
-                    ))}
-                  </div>
-                  <div className="pt-4 border-t border-gray-700">
-                    <p className="text-sm text-primary-400 font-semibold">
-                      {project.results}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
+                    </span>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* 5. How we work ------------------------------------------------------ */}
+      <section className="section bg-mist-50" aria-labelledby="process-title">
+        <div className="container-site">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              id="process-title"
+              tone="light"
+              eyebrow="How we work"
+              title="A clear path from first conversation to measurable results."
+            />
+            <ButtonLink href="/how-we-work" variant="outline-dark" arrow className="shrink-0 self-start lg:self-auto">
+              Our approach in detail
+            </ButtonLink>
           </div>
-          <div className="text-center mt-12">
-            <Link
-              href="/products"
-              className="inline-block px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-semibold transition-colors btn-glow"
-            >
-              View All Work
-            </Link>
+          <div className="mt-14">
+            <ProcessSteps />
           </div>
         </div>
       </section>
 
-      {/* How We Work */}
-      <section className="py-16 bg-dark-pattern">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              How We Work
-            </h2>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              Our 5-step process to take your product from idea to scale
-            </p>
+      {/* 6. Featured work ---------------------------------------------------- */}
+      <section className="section bg-navy-950" aria-labelledby="work-title">
+        <div className="container-site">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              id="work-title"
+              eyebrow="Featured work"
+              title="We build our own products, too."
+              intro="Our internal ventures are where we test new ideas in AI and automation before bringing what works to clients."
+            />
+            <ButtonLink href="/work" variant="secondary" arrow className="shrink-0 self-start lg:self-auto">
+              View our work
+            </ButtonLink>
           </div>
-          <div className="grid md:grid-cols-5 gap-6">
-            {workProcess.map((step) => (
-              <div
-                key={step.step}
-                className="group bg-dark-700/50 backdrop-blur-sm rounded-xl p-6 shadow-sm hover:shadow-xl hover:shadow-primary-500/20 transition-all relative hover:-translate-y-1 border border-gray-700 hover:border-primary-500 glass glass-hover glass-shine"
-              >
-                <div className="text-3xl mb-3">{step.icon}</div>
-                <div className="text-sm font-semibold text-primary-400 mb-2">
-                  Step {step.step}
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-gray-300 mb-3">{step.description}</p>
-                <div className="text-xs text-gray-400">{step.duration}</div>
+          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+            {featured && (
+              <Reveal className="lg:col-span-2">
+                <WorkCard item={featured} featured />
+              </Reveal>
+            )}
+            <Reveal delay={100} className="flex flex-col justify-between rounded-2xl border border-dashed border-white/20 p-7">
+              <div>
+                <p className="inline-flex rounded-full bg-amber-400/15 px-3 py-1 text-xs font-semibold text-amber-200">
+                  Placeholder
+                </p>
+                <h3 className="mt-5 text-xl font-semibold text-white">Client case studies</h3>
+                <p className="mt-3 leading-relaxed text-navy-200">
+                  Client engagements will be published here once details and results have been verified and approved by each client.
+                </p>
               </div>
-            ))}
-          </div>
-          <div className="text-center mt-12">
-            <Link
-              href="/how-we-work"
-              className="inline-block px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-semibold transition-colors btn-glow"
-            >
-              Learn Our Process
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Case Studies Preview */}
-      <section className="py-16 bg-dark-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Results That Speak
-            </h2>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-              Detailed case studies from products we&apos;ve built and scaled
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {caseStudies.map((study) => (
-              <div
-                key={study.id}
-                className="group bg-dark-700/50 backdrop-blur-sm rounded-xl overflow-hidden hover:shadow-2xl hover:shadow-primary-500/20 transition-all hover:-translate-y-1 border border-gray-700 hover:border-primary-500 glass glass-hover"
-              >
-                <div className="relative h-48 overflow-hidden">
-                  <Image
-                    src={study.image}
-                    alt={study.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="text-sm text-primary-400 font-semibold mb-2">
-                    {study.industry}
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-3">
-                    {study.title}
-                  </h3>
-                  <div className="grid grid-cols-3 gap-4 mb-4">
-                    {Object.entries(study.metrics).map(([key, value]) => (
-                      <div key={key} className="text-center">
-                        <div className="text-2xl font-bold text-primary-400">
-                          {value}
-                        </div>
-                        <div className="text-xs text-gray-400 capitalize">
-                          {key.replace(/([A-Z])/g, " $1").trim()}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-12">
-            <Link
-              href="/impact"
-              className="inline-block px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-semibold transition-colors btn-glow"
-            >
-              View All Case Studies
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Venture Co-Building CTA */}
-      <section className="py-16 bg-dark-pattern relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-500/10 to-accent-500/10"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="inline-block px-3 py-1 bg-accent-500/20 text-accent-400 border border-accent-500/30 rounded-full text-sm font-semibold mb-4">
-                For the Right Ideas
-              </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                We Also Co-Build Ventures
-              </h2>
-              <p className="text-lg text-gray-300 mb-6">
-                Beyond client work, we selectively partner with founders to co-build
-                ventures with equity. We bring the product, tech, and growth — you
-                bring the domain expertise and vision.
-              </p>
-              <Link
-                href="/contact?interest=co-building"
-                className="inline-block px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-semibold transition-colors btn-glow"
-              >
-                Pitch Your Idea
+              <Link href="/work" className="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-electric-300 hover:text-white">
+                See all work
+                <Icon name="arrow-right" className="h-4 w-4" />
               </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { metric: "Equity", desc: "partnership model" },
-                { metric: "Full-Stack", desc: "product team" },
-                { metric: "0 to 1", desc: "venture building" },
-                { metric: "Shared", desc: "risk & reward" },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-dark-800/80 backdrop-blur-sm rounded-xl p-5 text-center border border-gray-700 glass glass-shine"
-                >
-                  <div className="text-xl font-bold text-primary-400 mb-1">
-                    {item.metric}
-                  </div>
-                  <p className="text-sm text-gray-400 capitalize">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 bg-dark-pattern relative overflow-hidden border-t border-gray-800">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-500/10 via-accent-500/5 to-primary-600/10"></div>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
-            Have a Product Idea?
-          </h2>
-          <p className="text-lg mb-8 text-gray-300">
-            Tell us what you want to build. We&apos;ll show you how we can make it happen.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block px-8 py-4 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-semibold transition-colors btn-glow"
-          >
-            Start a Conversation
-          </Link>
+      {/* 7. Who we help ------------------------------------------------------ */}
+      <section className="section bg-white" aria-labelledby="audiences-title">
+        <div className="container-site">
+          <SectionHeading
+            id="audiences-title"
+            tone="light"
+            eyebrow="Who we help"
+            title="Built for businesses at every stage of growth."
+            intro="Whether you're validating a first product or transforming an established organisation, we shape the team and approach around where you are."
+          />
+          <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {audiences.map((a, i) => (
+              <Reveal as="li" key={a.title} delay={i * 60}>
+                <Link
+                  href={a.href}
+                  className="group flex h-full flex-col rounded-2xl border border-navy-100 p-6 transition hover:border-electric-300 hover:bg-mist-50"
+                >
+                  <Icon name={a.icon} className="h-7 w-7 text-electric-600" />
+                  <h3 className="mt-6 text-lg font-semibold text-navy-900">{a.title}</h3>
+                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-navy-500">{a.body}</p>
+                  <Icon name="arrow-right" className="mt-5 h-5 w-5 text-navy-300 transition group-hover:translate-x-1 group-hover:text-electric-600" />
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
-    </div>
+
+      {/* 8. Why Ideasphere --------------------------------------------------- */}
+      <section className="section relative overflow-hidden bg-navy-900" aria-labelledby="why-title">
+        <div
+          aria-hidden="true"
+          className="absolute -right-40 top-0 h-[520px] w-[520px] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(124,77,255,0.18) 0%, transparent 65%)" }}
+        />
+        <div className="container-site relative grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              id="why-title"
+              eyebrow="Why Ideasphere"
+              title="Not just a development agency. Not just a marketing agency."
+              intro="We are an AI-powered business transformation and growth partner, accountable for outcomes rather than outputs."
+            />
+            <ButtonLink href="/about" variant="secondary" arrow className="mt-8">
+              About Ideasphere
+            </ButtonLink>
+          </div>
+          <ul className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:col-span-7">
+            {differentiators.map((d, i) => (
+              <Reveal
+                as="li"
+                key={d.title}
+                delay={i * 60}
+                className={`bg-navy-900 p-7 ${i === differentiators.length - 1 ? "sm:col-span-2" : ""}`}
+              >
+                <Icon name={d.icon} className="h-6 w-6 text-electric-300" />
+                <h3 className="mt-5 text-lg font-semibold text-white">{d.title}</h3>
+                <p className="mt-2 leading-relaxed text-navy-200">{d.body}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* FAQ: written for people and answer engines ------------------------- */}
+      <section className="section bg-white" aria-labelledby="faq-title">
+        <div className="container-site grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading id="faq-title" tone="light" eyebrow="Ideasphere in brief" title="Common questions" />
+          </div>
+          <div className="lg:col-span-8">
+            <FAQ items={homeFaqs} />
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Final CTA -------------------------------------------------------- */}
+      <CTASection />
+    </>
   );
 }

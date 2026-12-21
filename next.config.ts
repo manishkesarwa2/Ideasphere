@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
           {
             key: 'X-XSS-Protection',
             value: '1; mode=block'
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'strict-origin-when-cross-origin'
           }
         ]
       }
@@ -40,6 +44,10 @@ const nextConfig: NextConfig = {
         destination: 'https://www.ideasphere.co.in/:path*',
         permanent: true,
       },
+      // Routes from the previous site structure
+      { source: '/services', destination: '/solutions', permanent: true },
+      { source: '/products', destination: '/work', permanent: true },
+      { source: '/impact', destination: '/work', permanent: true },
     ]
   }
 };

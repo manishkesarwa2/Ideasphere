@@ -1,0 +1,56 @@
+"use client";
+
+import { useEffect, useRef, type ElementType, type ReactNode } from "react";
+
+/**
+ * Fades content in as it enters the viewport. Content is visible by default
+ * and only hidden once JS has added the `js` class to <html>, so nothing is
+ * lost if scripts fail. Respects prefers-reduced-motion via CSS.
+ */
+export default function Reveal({
+  children,
+  as: Tag = "div",
+  delay = 0,
+  className = "",
+  ...rest
+}: {
+  children: ReactNode;
+  as?: ElementType;
+  delay?: number;
+  className?: string;
+} & Omit<React.HTMLAttributes<HTMLElement>, "children" | "className">) {
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) {
+      el.classList.add("is-visible");
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <Tag
+      ref={ref}
+      className={`reveal ${className}`}
+      style={delay ? ({ "--reveal-delay": `${delay}ms` } as React.CSSProperties) : undefined}
+      {...rest}
+    >
+      {children}
+    </Tag>
+  );
+}

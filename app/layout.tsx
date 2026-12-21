@@ -1,35 +1,56 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import JsonLd from "@/components/ui/JsonLd";
+import { company } from "@/data/site";
+import { organizationJsonLd, siteUrl, websiteJsonLd } from "@/lib/seo";
 
-const inter = Inter({ subsets: ["latin"] });
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const display = Manrope({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+
+const defaultTitle = "Ideasphere | AI Automation, Product Development & Growth Studio";
+const defaultDescription =
+  "Ideasphere is an AI-powered business transformation and growth studio. We build AI-powered digital products, automate business operations and help B2B and consumer businesses acquire customers.";
 
 export const metadata: Metadata = {
-  title: "Ideasphere - Product Studio | We Design, Build & Scale Digital Products",
-  description: "Ideasphere is a Product Studio that designs, builds, and scales digital products for startups and businesses. From AI-powered platforms to full-stack web apps — we ship.",
-  keywords: ["product studio", "product development", "AI development", "web app development", "startup product", "India"],
+  metadataBase: new URL(siteUrl),
+  title: { default: defaultTitle, template: `%s | ${company.name}` },
+  description: defaultDescription,
+  applicationName: company.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: company.name,
+    locale: "en_IN",
+    url: "/",
+    title: defaultTitle,
+    description: defaultDescription,
+  },
+  twitter: { card: "summary_large_image", title: defaultTitle, description: defaultDescription },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: false },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#060a1c",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        {/* Ambient glow orbs */}
-        <div className="glass-orb-1" aria-hidden="true" />
-        <div className="glass-orb-2" aria-hidden="true" />
-        <div className="relative z-10">
-          <Navbar />
-          <main className="min-h-screen">
-            {children}
-          </main>
-          <Footer />
-        </div>
+    <html lang="en" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Enables scroll-reveal styles only when JS runs */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body className="font-sans">
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
+        <Navbar />
+        <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   );
