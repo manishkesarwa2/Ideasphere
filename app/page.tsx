@@ -96,7 +96,8 @@ const homeFaqs = [
 ];
 
 export default function HomePage() {
-  const featured = work[0];
+  const featured = work.find((w) => w.type === "internal-venture");
+  const clientWork = work.filter((w) => w.type === "client" && !w.placeholder).slice(0, 1);
 
   return (
     <>
@@ -351,17 +352,24 @@ export default function HomePage() {
               id="work-title"
               index="05"
               eyebrow="Featured work"
-              title="We build our own products, too."
+              title={"Products we've built."}
             />
             <p className="text-lg leading-relaxed text-navy-200 lg:col-span-4">
-              Our ventures are where we prove ideas before bringing them to clients.
+              Our own ventures and client products, live today.
             </p>
           </div>
-          {featured && (
-            <Reveal className="mt-14">
-              <WorkCard item={featured} featured />
-            </Reveal>
-          )}
+          <div className="mt-14 grid gap-6 lg:grid-cols-5">
+            {featured && (
+              <Reveal className={clientWork.length ? "lg:col-span-3" : "lg:col-span-5"}>
+                <WorkCard item={featured} featured />
+              </Reveal>
+            )}
+            {clientWork.map((w, i) => (
+              <Reveal key={w.slug} delay={80 * (i + 1)} className="lg:col-span-2">
+                <WorkCard item={w} />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

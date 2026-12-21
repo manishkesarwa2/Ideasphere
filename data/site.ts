@@ -669,6 +669,17 @@ export const work: WorkItem[] = [
     url: "https://www.talentmeta.ai/home",
     // TODO(content): add verified outcome metrics for TalentMeta.ai if they can be published.
   },
+  {
+    slug: "biryani-by-nature",
+    name: "BiryaniByNature.com",
+    type: "client",
+    category: "Food & Beverage · Restaurant",
+    summary:
+      "Website for a pure-vegetarian dum biryani restaurant in East Delhi, with an online menu, a cart that sends orders straight to WhatsApp, delivery areas and FAQs.",
+    capabilities: ["Web design & development", "Online menu & cart", "WhatsApp ordering"],
+    pillars: ["product-development"],
+    url: "https://biryanibynature.com/",
+  },
 ];
 
 /* -------------------------------------------------------------------------- */

@@ -16,6 +16,7 @@ export const metadata = pageMetadata({
 
 export default function WorkPage() {
   const ventures = work.filter((w) => w.type === "internal-venture");
+  const clients = work.filter((w) => w.type === "client" && !w.placeholder);
 
   return (
     <>
@@ -51,6 +52,26 @@ export default function WorkPage() {
           </div>
         </div>
       </section>
+
+      {clients.length > 0 && (
+        <section className="section bg-navy-950 pt-0" aria-labelledby="clients-title">
+          <div className="container-site border-t border-white/10 pt-20">
+            <SectionHeading
+              id="clients-title"
+              eyebrow="Client work"
+              title="Built for our clients"
+              intro="Live products we designed and built for client businesses."
+            />
+            <div className="mt-12 grid gap-6 md:grid-cols-2">
+              {clients.map((w) => (
+                <Reveal key={w.slug}>
+                  <WorkCard item={w} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section bg-aurora-light" aria-labelledby="capabilities-title">
         <div className="container-site">
