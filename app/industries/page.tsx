@@ -44,7 +44,7 @@ export default function IndustriesPage() {
         </ul>
       </nav>
 
-      <section className="bg-mist-50 py-16 sm:py-20" aria-label="Industry details">
+      <section className="bg-aurora-light py-16 sm:py-20" aria-label="Industry details">
         <div className="container-site space-y-6">
           {industries.map((ind) => (
             <Reveal

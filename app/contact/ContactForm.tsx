@@ -206,7 +206,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-electric-500 px-7 py-3.5 font-semibold text-white shadow-[0_8px_24px_-8px_rgba(59,100,255,0.65)] transition hover:bg-electric-600 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-electric-500 to-violet-500 px-7 py-3.5 font-semibold text-white shadow-[0_8px_24px_-8px_rgba(59,100,255,0.65)] transition hover:bg-electric-600 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? "Sending…" : "Send message"}
           {!submitting && <Icon name="arrow-right" className="h-4 w-4" />}

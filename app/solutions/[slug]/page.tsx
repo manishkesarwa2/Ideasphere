@@ -75,14 +75,14 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       </PageHero>
 
       {/* Intro + who it's for */}
-      <section className="section bg-mist-50" aria-labelledby="overview-title">
+      <section className="section bg-aurora-light" aria-labelledby="overview-title">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeading id="overview-title" tone="light" eyebrow="Overview" title={`Why ${p.shortName} with Ideasphere`} />
             <p className="mt-6 text-lg leading-relaxed text-navy-600">{p.intro}</p>
           </div>
           <aside className="lg:col-span-5">
-            <div className="rounded-2xl bg-white p-7 ring-1 ring-navy-100">
+            <div className="glass-light rounded-2xl p-7">
               <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-navy-500">Who it&apos;s for</h3>
               <ul className="mt-5 space-y-3">
                 {p.audience.map((a) => (
@@ -112,7 +112,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
             />
             <div className="mt-12 grid gap-5 lg:grid-cols-2">
               {p.tracks.map((t, i) => (
-                <Reveal key={t.name} delay={i * 80} className="flex flex-col rounded-2xl bg-navy-950 p-8 text-white sm:p-10">
+                <Reveal key={t.name} delay={i * 80} className="flex flex-col ring-aurora rounded-2xl bg-aurora p-8 text-white sm:p-10">
                   <p className="font-mono text-xs uppercase tracking-[0.12em] text-electric-300">{t.name}</p>
                   <h3 className="mt-6 text-3xl font-medium tracking-[-0.03em] sm:text-4xl">{t.promise}</h3>
                   <p className="mt-3 text-navy-200">For {t.for}.</p>
@@ -147,7 +147,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       </section>
 
       {/* Services */}
-      <section id="services" className="section scroll-mt-20 bg-navy-950" aria-labelledby="services-title">
+      <section id="services" className="section scroll-mt-20 bg-aurora" aria-labelledby="services-title">
         <div className="container-site">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <SectionHeading
@@ -173,7 +173,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       </section>
 
       {/* Example work */}
-      <section className="section bg-mist-50" aria-labelledby="examples-title">
+      <section className="section bg-aurora-light" aria-labelledby="examples-title">
         <div className="container-site">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <SectionHeading
@@ -193,7 +193,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
           </div>
           <ul className="mt-12 grid gap-5 lg:grid-cols-3">
             {useCases[p.slug].map((ex, i) => (
-              <Reveal as="li" key={ex.title} delay={i * 70} className="flex flex-col rounded-2xl bg-white p-8 ring-1 ring-navy-100">
+              <Reveal as="li" key={ex.title} delay={i * 70} className="flex flex-col glass-light rounded-2xl p-8">
                 <span className="font-mono text-xs text-electric-600">Example {String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-6 text-2xl font-medium tracking-tight text-navy-950">{ex.title}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-navy-600">{ex.body}</p>
@@ -227,7 +227,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
             </ol>
           </div>
           <aside className="lg:col-span-5">
-            <div className="rounded-2xl bg-navy-900 p-8 text-white">
+            <div className="ring-aurora rounded-2xl bg-aurora p-8 text-white">
               <h3 className="text-xl font-medium tracking-tight">Outcomes we work towards</h3>
               <ul className="mt-6 space-y-4">
                 {p.outcomes.map((o) => (
@@ -250,7 +250,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
 
       {relatedWork.length > 0 && (
         <section className="bg-white pb-4 pt-0" aria-labelledby="related-work-title">
-          <div className="container-site flex flex-col gap-6 rounded-2xl border border-navy-100 bg-white p-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="container-site flex flex-col gap-6 glass-light rounded-2xl p-8 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="eyebrow text-electric-600">Related work</p>
               <h2 id="related-work-title" className="mt-2 text-2xl font-medium tracking-tight text-navy-900">
@@ -278,7 +278,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
       </section>
 
       {/* Related pillars */}
-      <section className="bg-mist-50 py-16" aria-labelledby="related-title">
+      <section className="bg-aurora-light py-16" aria-labelledby="related-title">
         <div className="container-site">
           <h2 id="related-title" className="text-2xl font-medium tracking-tight text-navy-900">
             Often combined with
@@ -288,7 +288,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
               <li key={r.slug}>
                 <Link
                   href={`/solutions/${r.slug}`}
-                  className="group flex h-full items-start gap-5 rounded-2xl border border-navy-100 bg-white p-6 transition hover:border-electric-300"
+                  className="group flex h-full items-start gap-5 glass-light rounded-2xl p-6 transition hover:border-electric-300"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mist-100 text-navy-700">
                     <Icon name={r.icon} className="h-5 w-5" />

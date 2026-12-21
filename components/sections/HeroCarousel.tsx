@@ -95,6 +95,9 @@ export default function HeroCarousel({ slides, kicker }: { slides: HeroSlide[]; 
               ) : (
                 <div aria-hidden="true" className="absolute inset-0" style={{ background: fallbacks[i % fallbacks.length] }} />
               )}
+              {/* Brand duotone: tints every photo in the blue / violet palette */}
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-electric-600 via-violet-600 to-cyan-500 opacity-60 mix-blend-color" />
+              <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(50% 60% at 85% 15%, rgba(124,77,255,0.35) 0%, transparent 70%), radial-gradient(40% 50% at 100% 100%, rgba(34,211,238,0.18) 0%, transparent 70%)" }} />
               {/* Legibility overlays */}
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-950 from-[38%] via-navy-950/75 via-[62%] to-navy-950/50 md:hidden" />
               <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-navy-950/95 via-navy-950/70 to-navy-950/10 md:block" />
@@ -127,7 +130,7 @@ export default function HeroCarousel({ slides, kicker }: { slides: HeroSlide[]; 
                   <Link
                     href="/contact"
                     tabIndex={active ? 0 : -1}
-                    className="inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-white/30 px-6 py-3.5 text-[15px] font-semibold text-white transition hover:border-white/60"
+                    className="inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-white/25 bg-white/[0.08] px-6 py-3.5 text-[15px] font-semibold text-white backdrop-blur-md transition hover:border-white/50 hover:bg-white/[0.14]"
                   >
                     Let&apos;s Talk
                   </Link>
@@ -157,7 +160,7 @@ export default function HeroCarousel({ slides, kicker }: { slides: HeroSlide[]; 
                   <span className="relative block h-[2px] overflow-hidden rounded bg-white/20">
                     <span
                       key={`${index}-${running}`}
-                      className="absolute inset-y-0 left-0 bg-white"
+                      className="absolute inset-y-0 left-0 bg-gradient-to-r from-electric-300 via-violet-300 to-cyan-300"
                       style={{
                         width: active ? "100%" : "0%",
                         opacity: active ? 1 : 0.35,
@@ -180,7 +183,7 @@ export default function HeroCarousel({ slides, kicker }: { slides: HeroSlide[]; 
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
-            className="mb-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-white/60"
+            className="mb-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/[0.08] text-white backdrop-blur-md transition hover:border-white/60"
             aria-label={paused ? "Play slideshow" : "Pause slideshow"}
           >
             {paused ? (

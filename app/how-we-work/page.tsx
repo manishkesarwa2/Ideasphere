@@ -62,7 +62,7 @@ export default function HowWeWorkPage() {
         </ButtonLink>
       </PageHero>
 
-      <section className="section bg-mist-50" aria-labelledby="steps-title">
+      <section className="section bg-aurora-light" aria-labelledby="steps-title">
         <div className="container-site">
           <h2 id="steps-title" className="sr-only">
             Our five steps
@@ -70,7 +70,7 @@ export default function HowWeWorkPage() {
           <ProcessSteps />
           <ol className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
             {processSteps.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 60} className="rounded-2xl border border-navy-100 bg-white p-6">
+              <Reveal as="li" key={s.title} delay={i * 60} className="glass-light rounded-2xl p-6">
                 <h3 className="text-base font-semibold text-navy-900">
                   {i + 1}. {s.title}
                 </h3>
@@ -88,7 +88,7 @@ export default function HowWeWorkPage() {
         </div>
       </section>
 
-      <section className="section bg-navy-950" aria-labelledby="models-title">
+      <section className="section bg-aurora" aria-labelledby="models-title">
         <div className="container-site">
           <SectionHeading id="models-title" eyebrow="Engagement models" title="Flexible ways to work together" />
           <ul className="mt-12 grid gap-4 md:grid-cols-3">

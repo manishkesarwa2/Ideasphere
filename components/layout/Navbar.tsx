@@ -61,7 +61,7 @@ export default function Navbar() {
   return (
     <header
       className={`sticky top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? "border-b border-white/10 bg-navy-950/90 backdrop-blur-xl" : "border-b border-transparent bg-navy-950/40 backdrop-blur-md"
+        scrolled || open ? "border-b border-white/10 bg-navy-950/65 backdrop-blur-2xl backdrop-saturate-150" : "border-b border-transparent bg-navy-950/40 backdrop-blur-md"
       }`}
     >
       <a
@@ -95,7 +95,7 @@ export default function Navbar() {
                   <div
                     id="solutions-menu"
                     hidden={!solutionsOpen}
-                    className="absolute left-1/2 top-full mt-3 w-[620px] -translate-x-1/2 rounded-2xl border border-white/10 bg-navy-900/95 p-3 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+                    className="absolute left-1/2 top-full mt-3 w-[620px] -translate-x-1/2 rounded-2xl border border-white/10 bg-navy-900/80 p-3 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl"
                   >
                     <ul className="grid grid-cols-2 gap-1">
                       {solutionsNav.map((item, i) => (
@@ -144,7 +144,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden rounded-lg bg-electric-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-electric-600 sm:inline-flex"
+            className="hidden rounded-lg bg-gradient-to-r from-electric-500 to-violet-500 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-10px_rgba(59,100,255,0.7)] transition hover:from-electric-600 hover:to-violet-600 sm:inline-flex"
           >
             Let&apos;s Talk
           </Link>
@@ -194,7 +194,7 @@ export default function Navbar() {
           </ul>
           <Link
             href="/contact"
-            className="mt-6 flex w-full items-center justify-center rounded-lg bg-electric-500 px-5 py-3.5 font-semibold text-white"
+            className="mt-6 flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-electric-500 to-violet-500 px-5 py-3.5 font-semibold text-white"
           >
             Let&apos;s Talk
           </Link>

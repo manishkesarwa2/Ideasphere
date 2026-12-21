@@ -84,7 +84,7 @@ export default function PracticeTabs({
           tabIndex={0}
           className="lg:col-span-8 focus:outline-none"
         >
-          <article className="rounded-2xl bg-white p-7 ring-1 ring-navy-100 sm:p-10">
+          <article className="glass-light rounded-2xl p-7 sm:p-10">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-navy-400">{p.name}</p>
             <h3 className="mt-4 text-2xl font-medium leading-snug tracking-[-0.02em] text-navy-950 sm:text-[2rem]">{p.keyMessage}</h3>
             <p className="mt-4 max-w-2xl leading-relaxed text-navy-600">{p.summary}</p>

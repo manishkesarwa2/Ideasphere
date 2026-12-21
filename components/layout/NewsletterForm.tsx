@@ -58,7 +58,7 @@ export default function NewsletterForm({ tone = "dark", id = "newsletter-email" 
         <button
           type="submit"
           disabled={status === "loading"}
-          className="rounded-full bg-electric-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-electric-600 disabled:opacity-60"
+          className="rounded-full bg-gradient-to-r from-electric-500 to-violet-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-electric-600 disabled:opacity-60"
         >
           {status === "loading" ? "Subscribing…" : "Subscribe"}
         </button>

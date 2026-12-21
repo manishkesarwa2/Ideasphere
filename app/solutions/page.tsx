@@ -34,7 +34,7 @@ export default function SolutionsPage() {
         </ButtonLink>
       </PageHero>
 
-      <section className="section bg-mist-50" aria-labelledby="pillars-title">
+      <section className="section bg-aurora-light" aria-labelledby="pillars-title">
         <div className="container-site">
           <h2 id="pillars-title" className="sr-only">
             Our three practices
@@ -101,7 +101,7 @@ export default function SolutionsPage() {
               { t: "Modernise operations", d: "AI Automation + Product Development for legacy systems" },
               { t: "Grow a consumer brand", d: "Growth Marketing + automation for retention journeys" },
             ].map((x) => (
-              <li key={x.t} className="rounded-2xl border border-navy-100 p-6">
+              <li key={x.t} className="glass-light rounded-2xl p-6">
                 <h3 className="text-lg font-medium tracking-tight text-navy-900">{x.t}</h3>
                 <p className="mt-2 text-[15px] text-navy-500">{x.d}</p>
               </li>

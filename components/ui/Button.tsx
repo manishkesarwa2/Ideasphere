@@ -10,16 +10,16 @@ const base =
 const variants: Record<Variant, string> = {
   // Electric blue: main conversion action
   primary:
-    "bg-electric-500 text-white hover:bg-electric-600 focus-visible:ring-electric-400/40",
+    "bg-gradient-to-r from-electric-500 to-violet-500 text-white shadow-[0_8px_24px_-8px_rgba(59,100,255,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] hover:from-electric-600 hover:to-violet-600 hover:shadow-[0_10px_30px_-8px_rgba(124,77,255,0.65),inset_0_1px_0_rgba(255,255,255,0.2)] focus-visible:ring-electric-400/40",
   // Outline on dark backgrounds
   secondary:
-    "border border-white/20 bg-transparent text-white hover:border-white/40 hover:bg-white/[0.08] focus-visible:ring-white/20",
+    "border border-white/20 bg-white/[0.06] text-white backdrop-blur-md hover:border-white/40 hover:bg-white/[0.12] focus-visible:ring-white/20",
   ghost: "text-electric-300 hover:text-white focus-visible:ring-electric-400/30",
   // Solid white on dark backgrounds
   light: "bg-white text-navy-900 hover:bg-mist-100 focus-visible:ring-white/30",
   // Outline on light backgrounds
   "outline-dark":
-    "border border-navy-200 bg-white text-navy-900 hover:border-navy-400 focus-visible:ring-electric-500/20",
+    "border border-navy-200/80 bg-white/70 text-navy-900 backdrop-blur-md hover:border-electric-400 hover:bg-white focus-visible:ring-electric-500/20",
 };
 
 const sizes = {

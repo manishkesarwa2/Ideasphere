@@ -123,10 +123,10 @@ export default function HomePage() {
             <h2 id="capabilities-title" className="eyebrow text-navy-400 lg:col-span-3">
               Capabilities under one roof
             </h2>
-            <ul className="flex flex-wrap gap-x-8 gap-y-3 text-[15px] text-navy-200 lg:col-span-9">
+            <ul className="flex flex-wrap gap-2 text-sm text-navy-100 lg:col-span-9 lg:gap-2.5">
               {capabilities.flatMap((c) => c.items.slice(0, 2)).map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <span className="h-1 w-1 rounded-full bg-navy-400" aria-hidden="true" />
+                <li key={item} className="glass-dark flex items-center gap-2 rounded-full px-3.5 py-1.5 shadow-none">
+                  <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-electric-300 to-violet-300" aria-hidden="true" />
                   {item}
                 </li>
               ))}
@@ -146,7 +146,7 @@ export default function HomePage() {
       </section>
 
       {/* What we do ---------------------------------------------------------- */}
-      <section id="solutions" className="section scroll-mt-20 bg-mist-50" aria-labelledby="what-we-do-title">
+      <section id="solutions" className="section scroll-mt-20 bg-aurora-light" aria-labelledby="what-we-do-title">
         <div className="container-site">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <SectionHeading
@@ -224,7 +224,7 @@ export default function HomePage() {
       </section>
 
       {/* Ways to start ------------------------------------------------------- */}
-      <section className="section bg-mist-50" aria-labelledby="start-title">
+      <section className="section bg-aurora-light" aria-labelledby="start-title">
         <div className="container-site">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <SectionHeading
@@ -245,7 +245,7 @@ export default function HomePage() {
           </div>
           <ul className="mt-14 grid gap-5 lg:grid-cols-3">
             {startingPoints.map((sp, i) => (
-              <Reveal as="li" key={sp.name} delay={i * 80} className="flex flex-col rounded-2xl bg-white p-8 ring-1 ring-navy-100">
+              <Reveal as="li" key={sp.name} delay={i * 80} className="flex flex-col glass-light rounded-2xl p-8">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-electric-600">{String(i + 1).padStart(2, "0")}</span>
                   <span className="rounded-md bg-mist-100 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-navy-600">{sp.duration}</span>
@@ -303,7 +303,7 @@ export default function HomePage() {
       </section>
 
       {/* Why Ideasphere ------------------------------------------------------ */}
-      <section className="section relative overflow-hidden bg-navy-950" aria-labelledby="why-title">
+      <section className="section relative overflow-hidden bg-aurora" aria-labelledby="why-title">
         <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="container-site relative">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -424,7 +424,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ ----------------------------------------------------------------- */}
-      <section className="section bg-mist-50" aria-labelledby="faq-title">
+      <section className="section bg-aurora-light" aria-labelledby="faq-title">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading id="faq-title" tone="light" index="08" eyebrow="In brief" title="Common questions" />

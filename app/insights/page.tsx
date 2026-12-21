@@ -57,7 +57,7 @@ export default function InsightsPage() {
             ))}
           </ul>
 
-          <div className="mt-16 grid gap-8 rounded-2xl bg-mist-50 p-8 sm:p-10 lg:grid-cols-2 lg:items-center">
+          <div className="mt-16 grid gap-8 glass-light rounded-2xl bg-aurora-light p-8 sm:p-10 lg:grid-cols-2 lg:items-center">
             <div>
               <h2 className="text-2xl font-medium tracking-tight text-navy-900">Get new insights by email</h2>
               <p className="mt-2 text-navy-500">Occasional, practical notes on AI, product and growth. No spam.</p>

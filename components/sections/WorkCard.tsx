@@ -6,7 +6,7 @@ import { pillars } from "@/data/site";
 export default function WorkCard({ item, featured = false }: { item: WorkItem; featured?: boolean }) {
   return (
     <article
-      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy-900 p-7 text-white ${
+      className={`group relative flex h-full flex-col overflow-hidden ring-aurora glass-dark rounded-2xl p-7 text-white ${
         featured ? "sm:p-10" : ""
       }`}
     >

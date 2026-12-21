@@ -34,7 +34,7 @@ export default function WorkPage() {
         </ButtonLink>
       </PageHero>
 
-      <section className="section bg-navy-950" aria-labelledby="ventures-title">
+      <section className="section bg-aurora" aria-labelledby="ventures-title">
         <div className="container-site">
           <SectionHeading
             id="ventures-title"
@@ -52,7 +52,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="section bg-mist-50" aria-labelledby="capabilities-title">
+      <section className="section bg-aurora-light" aria-labelledby="capabilities-title">
         <div className="container-site">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <SectionHeading
@@ -79,7 +79,7 @@ export default function WorkPage() {
                 </div>
                 <ul className="grid gap-5 md:grid-cols-3 lg:col-span-9">
                   {useCases[p.slug].map((ex, i) => (
-                    <Reveal as="li" key={ex.title} delay={i * 60} className="rounded-2xl bg-white p-6 ring-1 ring-navy-100">
+                    <Reveal as="li" key={ex.title} delay={i * 60} className="glass-light rounded-2xl p-6">
                       <p className="font-medium text-navy-950">{ex.title}</p>
                       <p className="mt-2 text-[15px] leading-relaxed text-navy-600">{ex.body}</p>
                       <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-navy-400">{ex.stack}</p>

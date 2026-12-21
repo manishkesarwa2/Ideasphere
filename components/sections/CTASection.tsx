@@ -25,7 +25,7 @@ export default function CTASection({
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3"
-        style={{ background: "radial-gradient(50% 80% at 50% 100%, rgba(59,100,255,0.22) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(45% 80% at 30% 100%, rgba(59,100,255,0.30) 0%, transparent 70%), radial-gradient(40% 70% at 75% 100%, rgba(124,77,255,0.28) 0%, transparent 70%), radial-gradient(30% 50% at 95% 0%, rgba(34,211,238,0.12) 0%, transparent 70%)" }}
       />
       <div className="container-site relative py-24 sm:py-32">
         <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-end">

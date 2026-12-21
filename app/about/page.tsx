@@ -59,7 +59,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section bg-navy-950" aria-labelledby="mission-title">
+      <section className="section bg-aurora" aria-labelledby="mission-title">
         <div className="container-site">
           <div className="grid gap-10 lg:grid-cols-2">
             <Reveal className="card-dark p-8 sm:p-10">
@@ -84,12 +84,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section bg-mist-50" aria-labelledby="values-title">
+      <section className="section bg-aurora-light" aria-labelledby="values-title">
         <div className="container-site">
           <SectionHeading id="values-title" tone="light" eyebrow="How we work with clients" title="The principles behind every engagement" />
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
-              <Reveal as="li" key={v.title} delay={i * 60} className="rounded-2xl bg-white p-7 shadow-sm">
+              <Reveal as="li" key={v.title} delay={i * 60} className="glass-light rounded-2xl p-7">
                 <Icon name={v.icon} className="h-6 w-6 text-electric-600" />
                 <h3 className="mt-5 text-lg font-medium tracking-tight text-navy-900">{v.title}</h3>
                 <p className="mt-2 leading-relaxed text-navy-500">{v.body}</p>

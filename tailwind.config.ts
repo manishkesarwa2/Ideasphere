@@ -54,11 +54,16 @@ const config: Config = {
           800: "#4b1fa8",
           900: "#3f1d88",
         },
-        // Warm paper neutrals for light sections
+        // Cool "ice" neutrals for light sections
         mist: {
-          50: "#f6f5f1",
-          100: "#eeece6",
-          200: "#e1ded5",
+          50: "#f4f6fc",
+          100: "#eaeef8",
+          200: "#dbe1f0",
+        },
+        cyan: {
+          300: "#67e8f9",
+          400: "#22d3ee",
+          500: "#06b6d4",
         },
         // Legacy palettes kept so older pages keep rendering
         primary: {
