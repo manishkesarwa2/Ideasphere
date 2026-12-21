@@ -35,10 +35,14 @@ export const metadata = pageMetadata({
 });
 
 /** Hero photos are Unsplash-licensed (see public/hero/CREDITS.md). TODO(content): swap for own team photography. */
+/** Always-visible positioning line: what we are and who we serve, before any slide changes. */
+const heroKicker = "AI, product & growth partner for startups, SaaS & SMBs";
+
 const heroSlides: HeroSlide[] = [
   {
     id: "build",
     label: "Build",
+    hint: "AI products & software",
     title: "Ideas into intelligent products.",
     body: "SaaS, AI apps and MVPs, designed and built to launch fast and scale.",
     cta: { label: "Build Your Product", href: "/solutions/product-development" },
@@ -48,6 +52,7 @@ const heroSlides: HeroSlide[] = [
   {
     id: "automate",
     label: "Automate",
+    hint: "AI agents & workflows",
     title: "Automate what slows you down.",
     body: "AI agents and workflows that connect your tools and give your team hours back.",
     cta: { label: "Automate Your Business", href: "/solutions/ai-automation" },
@@ -57,6 +62,7 @@ const heroSlides: HeroSlide[] = [
   {
     id: "grow",
     label: "Grow",
+    hint: "B2B & consumer marketing",
     title: "Turn attention into customers.",
     body: "Growth marketing for B2B pipelines and consumer brands, measured in revenue.",
     cta: { label: "Grow Your Business", href: "/solutions/growth-marketing" },
@@ -105,9 +111,9 @@ export default function HomePage() {
       {/* Hero -------------------------------------------------------------- */}
       <section className="relative" aria-labelledby="hero-title">
         <h1 id="hero-title" className="sr-only">
-          Ideasphere: AI automation, product development and growth marketing
+          Ideasphere: the AI, product and growth partner for startups, SaaS companies and SMBs
         </h1>
-        <HeroCarousel slides={withAvailableImages(heroSlides)} />
+        <HeroCarousel kicker={heroKicker} slides={withAvailableImages(heroSlides)} />
       </section>
 
       {/* Capabilities ------------------------------------------------------- */}

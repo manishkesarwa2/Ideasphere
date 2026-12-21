@@ -8,6 +8,8 @@ import Icon from "@/components/ui/Icon";
 export type HeroSlide = {
   id: string;
   label: string;
+  /** Short description shown under the slide tab, so all offers are visible at once. */
+  hint?: string;
   title: string;
   body: string;
   cta: { label: string; href: string };
@@ -24,7 +26,7 @@ const DURATION = 7000;
  * - Never auto-advances with prefers-reduced-motion
  * - Tabs double as progress indicators; swipe supported on touch
  */
-export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
+export default function HeroCarousel({ slides, kicker }: { slides: HeroSlide[]; kicker?: string }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -94,14 +96,21 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 <div aria-hidden="true" className="absolute inset-0" style={{ background: fallbacks[i % fallbacks.length] }} />
               )}
               {/* Legibility overlays */}
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-950 from-[38%] via-navy-950/75 via-[62%] to-navy-950/10 md:hidden" />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-950 from-[38%] via-navy-950/75 via-[62%] to-navy-950/50 md:hidden" />
               <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-navy-950/95 via-navy-950/70 to-navy-950/10 md:block" />
               <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-t from-navy-950 via-transparent to-navy-950/40 md:block" />
 
-              <div className="container-site relative flex h-full flex-col justify-end pb-28 pt-24 sm:pb-44 lg:justify-center lg:pb-24">
-                <p className="eyebrow text-electric-200">
-                  {String(i + 1).padStart(2, "0")} / {s.label}
-                </p>
+              <div className="container-site relative flex h-full flex-col justify-end pb-28 pt-20 sm:pb-48 lg:justify-center lg:pb-28">
+                {kicker ? (
+                  <p aria-hidden="true" className="flex max-w-full items-baseline gap-2.5 self-start text-sm font-medium leading-snug text-white/90 sm:inline-flex sm:items-center sm:rounded-full sm:border sm:border-white/20 sm:bg-navy-950/40 sm:px-3.5 sm:py-1.5 sm:backdrop-blur-sm">
+                    <span className="h-1.5 w-1.5 shrink-0 translate-y-[-1px] rounded-full bg-electric-400" />
+                    {kicker}
+                  </p>
+                ) : (
+                  <p className="eyebrow text-electric-200">
+                    {String(i + 1).padStart(2, "0")} / {s.label}
+                  </p>
+                )}
                 <p className="mt-5 max-w-[14ch] text-[2.6rem] min-[380px]:text-[2.9rem] font-medium leading-[1] tracking-[-0.04em] text-white sm:text-7xl lg:text-[6rem]">
                   {s.title}
                 </p>
@@ -143,7 +152,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                   aria-selected={active}
                   aria-controls={`hero-slide-${s.id}`}
                   onClick={() => go(i)}
-                  className="group py-2 text-left"
+                  className="group flex flex-col justify-start py-2 text-left"
                 >
                   <span className="relative block h-[2px] overflow-hidden rounded bg-white/20">
                     <span
@@ -159,6 +168,11 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                   <span className={`mt-3 block font-mono text-xs uppercase tracking-[0.1em] transition sm:text-xs ${active ? "text-white" : "text-navy-300 group-hover:text-white"}`}>
                     {s.label}
                   </span>
+                  {s.hint && (
+                    <span className={`mt-1 hidden text-sm leading-snug transition sm:block ${active ? "text-navy-100" : "text-navy-300 group-hover:text-navy-100"}`}>
+                      {s.hint}
+                    </span>
+                  )}
                 </button>
               );
             })}
