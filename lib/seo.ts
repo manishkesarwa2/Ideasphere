@@ -56,7 +56,7 @@ export function organizationJsonLd() {
     name: company.name,
     legalName: company.legalName,
     url: siteUrl,
-    logo: `${siteUrl}/icon.svg`,
+    logo: `${siteUrl}/brand/ideasphere-app-icon.png`,
     slogan: company.tagline,
     description: company.oneLiner,
     email: company.email,

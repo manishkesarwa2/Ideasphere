@@ -121,21 +121,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* TODO(content): replace with verified leadership profiles and photos. */}
-      <section className="bg-mist-50 py-16" aria-labelledby="team-title">
-        <div className="container-site">
-          <div className="rounded-2xl border border-dashed border-navy-200 bg-white p-8 sm:p-10">
-            <p className="inline-flex rounded-md bg-amber-100 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-amber-800">Placeholder · leadership profiles</p>
-            <h2 id="team-title" className="mt-4 text-2xl font-medium tracking-tight text-navy-900">
-              The people behind Ideasphere
-            </h2>
-            <p className="mt-2 max-w-2xl text-navy-500">
-              Leadership names, roles, short bios and professional photos will be added here once confirmed. {company.legalName} is based in {company.city}, {company.country}.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <CTASection />
     </>
   );

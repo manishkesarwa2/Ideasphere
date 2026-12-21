@@ -96,7 +96,7 @@ const homeFaqs = [
 ];
 
 export default function HomePage() {
-  const featured = work.find((w) => !w.placeholder);
+  const featured = work[0];
 
   return (
     <>
@@ -360,28 +360,11 @@ export default function HomePage() {
               Our ventures are where we prove ideas before bringing them to clients.
             </p>
           </div>
-          <div className="mt-14 grid gap-5 lg:grid-cols-3">
-            {featured && (
-              <Reveal className="lg:col-span-2">
-                <WorkCard item={featured} featured />
-              </Reveal>
-            )}
-            <Reveal delay={100} className="flex flex-col justify-between rounded-2xl border border-dashed border-white/20 p-7">
-              <div>
-                <p className="inline-flex rounded-md bg-amber-400/15 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-amber-200">
-                  Placeholder
-                </p>
-                <h3 className="mt-5 text-xl font-medium text-white">Client case studies</h3>
-                <p className="mt-3 leading-relaxed text-navy-200">
-                  Client engagements will be published here once details and results have been verified and approved by each client.
-                </p>
-              </div>
-              <Link href="/work" className="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-electric-200">
-                See all work
-                <Icon name="arrow-right" className="h-4 w-4" />
-              </Link>
+          {featured && (
+            <Reveal className="mt-14">
+              <WorkCard item={featured} featured />
             </Reveal>
-          </div>
+          )}
         </div>
       </section>
 

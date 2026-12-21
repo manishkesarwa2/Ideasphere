@@ -30,7 +30,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
   const p = getPillar(slug);
   if (!p) notFound();
 
-  const relatedWork = work.filter((w) => !w.placeholder && w.pillars.includes(p.slug));
+  const relatedWork = work.filter((w) => w.pillars.includes(p.slug));
   const related = p.related.map((s) => getPillar(s)!);
 
   const serviceJsonLd = {

@@ -4,19 +4,18 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import PageHero from "@/components/sections/PageHero";
 import CTASection from "@/components/sections/CTASection";
 import WorkCard from "@/components/sections/WorkCard";
-import { work } from "@/data/site";
+import { pillars, useCases, work } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Our Work: Products, Ventures & Case Studies",
+  title: "Our Work: Products, Ventures & What We Build",
   description:
-    "Products and ventures built by Ideasphere, including TalentMeta.ai, our AI-powered recruitment platform, and client case studies in AI automation, software and growth.",
+    "Products and ventures built by Ideasphere, including TalentMeta.ai, and the AI automation, software and growth work we deliver for clients.",
   path: "/work",
 });
 
 export default function WorkPage() {
   const ventures = work.filter((w) => w.type === "internal-venture");
-  const clients = work.filter((w) => w.type === "client");
 
   return (
     <>
@@ -28,7 +27,7 @@ export default function WorkPage() {
             Products we&apos;ve built and <span className="text-gradient">problems we&apos;ve solved.</span>
           </>
         }
-        intro="We clearly separate our own ventures from client engagements, and we only publish results that have been verified."
+        intro="Our own ventures, and the kind of products, automations and growth programmes we build for clients."
       >
         <ButtonLink href="/contact?service=product-development" size="lg" arrow>
           Build Your Product
@@ -53,20 +52,41 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="section bg-white" aria-labelledby="clients-title">
+      <section className="section bg-mist-50" aria-labelledby="capabilities-title">
         <div className="container-site">
-          <SectionHeading
-            id="clients-title"
-            tone="light"
-            eyebrow="Client engagements"
-            title="Client case studies"
-            intro="We are preparing detailed case studies with our clients' approval. Each will cover the challenge, our approach and verified results."
-          />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {clients.map((w, i) => (
-              <Reveal key={w.slug} delay={i * 80}>
-                <WorkCard item={w} />
-              </Reveal>
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <SectionHeading
+              className="lg:col-span-8"
+              id="capabilities-title"
+              tone="light"
+              eyebrow="What we build"
+              title={
+                <>
+                  The kind of work <span className="text-gradient-dark">we take on.</span>
+                </>
+              }
+            />
+            <p className="text-navy-500 lg:col-span-4">Typical builds and programmes across our three practices.</p>
+          </div>
+          <div className="mt-12 space-y-12">
+            {pillars.map((p) => (
+              <div key={p.slug} className="grid gap-6 border-t border-navy-200 pt-8 lg:grid-cols-12">
+                <div className="lg:col-span-3">
+                  <h3 className="text-xl font-medium tracking-tight text-navy-950">{p.shortName}</h3>
+                  <a href={`/solutions/${p.slug}`} className="mt-2 inline-block text-sm font-semibold text-electric-700 hover:text-electric-900">
+                    Explore {p.shortName} →
+                  </a>
+                </div>
+                <ul className="grid gap-5 md:grid-cols-3 lg:col-span-9">
+                  {useCases[p.slug].map((ex, i) => (
+                    <Reveal as="li" key={ex.title} delay={i * 60} className="rounded-2xl bg-white p-6 ring-1 ring-navy-100">
+                      <p className="font-medium text-navy-950">{ex.title}</p>
+                      <p className="mt-2 text-[15px] leading-relaxed text-navy-600">{ex.body}</p>
+                      <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-navy-400">{ex.stack}</p>
+                    </Reveal>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>

@@ -669,84 +669,11 @@ export const work: WorkItem[] = [
     url: "https://www.talentmeta.ai/home",
     // TODO(content): add verified outcome metrics for TalentMeta.ai if they can be published.
   },
-  {
-    slug: "client-case-study-1",
-    name: "Client case study",
-    type: "client",
-    placeholder: true,
-    category: "AI Automation",
-    summary:
-      "Placeholder for a verified client engagement. Add the client name (with permission), challenge, solution and measured results.",
-    capabilities: [],
-    pillars: ["ai-automation"],
-  },
-  {
-    slug: "client-case-study-2",
-    name: "Client case study",
-    type: "client",
-    placeholder: true,
-    category: "Product Development",
-    summary:
-      "Placeholder for a verified client engagement. Add the client name (with permission), challenge, solution and measured results.",
-    capabilities: [],
-    pillars: ["product-development"],
-  },
-  {
-    slug: "client-case-study-3",
-    name: "Client case study",
-    type: "client",
-    placeholder: true,
-    category: "Marketing & Growth",
-    summary:
-      "Placeholder for a verified client engagement. Add the client name (with permission), challenge, solution and measured results.",
-    capabilities: [],
-    pillars: ["growth-marketing"],
-  },
 ];
 
 /* -------------------------------------------------------------------------- */
 /* Insights                                                                   */
 /* -------------------------------------------------------------------------- */
-
-/** Planned articles. No article bodies exist yet, so these render as "coming soon". */
-export const insightTopics: { title: string; summary: string; category: string; pillar: PillarSlug }[] = [
-  {
-    title: "Where AI automation pays off first in a growing business",
-    summary: "A practical way to find and prioritise the processes worth automating.",
-    category: "AI Automation",
-    pillar: "ai-automation",
-  },
-  {
-    title: "Planning an MVP that can grow into a real product",
-    summary: "How to scope a first release without creating a rewrite later.",
-    category: "Product Development",
-    pillar: "product-development",
-  },
-  {
-    title: "Generative Engine Optimization: getting cited by AI answer engines",
-    summary: "What changes, and what doesn't, when buyers research with AI assistants.",
-    category: "Growth Marketing",
-    pillar: "growth-marketing",
-  },
-  {
-    title: "Building a B2B pipeline that doesn't depend on referrals",
-    summary: "The few channels and systems that make demand predictable.",
-    category: "Growth Marketing",
-    pillar: "growth-marketing",
-  },
-  {
-    title: "Local SEO essentials for service and retail businesses",
-    summary: "The fundamentals that help nearby customers find and choose you.",
-    category: "Growth Marketing",
-    pillar: "growth-marketing",
-  },
-  {
-    title: "Modernising legacy software without stopping the business",
-    summary: "An incremental approach to replacing systems your team relies on.",
-    category: "Product Development",
-    pillar: "product-development",
-  },
-];
 
 /* -------------------------------------------------------------------------- */
 /* Contact form options                                                       */

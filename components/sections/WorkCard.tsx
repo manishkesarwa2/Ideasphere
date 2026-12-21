@@ -4,21 +4,6 @@ import type { WorkItem } from "@/data/site";
 import { pillars } from "@/data/site";
 
 export default function WorkCard({ item, featured = false }: { item: WorkItem; featured?: boolean }) {
-  if (item.placeholder) {
-    return (
-      <article className="flex h-full flex-col rounded-2xl border border-dashed border-navy-200 bg-mist-50 p-7">
-        <p className="inline-flex w-fit items-center rounded-md bg-amber-100 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-amber-800">
-          Placeholder · awaiting verified case study
-        </p>
-        <h3 className="mt-5 text-xl font-medium tracking-tight text-navy-900">
-          {item.name}: {item.category}
-        </h3>
-        <p className="mt-3 flex-1 leading-relaxed text-navy-500">{item.summary}</p>
-        <p className="mt-6 text-sm font-medium text-navy-400">Client engagement</p>
-      </article>
-    );
-  }
-
   return (
     <article
       className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy-900 p-7 text-white ${

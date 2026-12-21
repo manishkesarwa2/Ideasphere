@@ -4,7 +4,13 @@ import Reveal from "@/components/ui/Reveal";
 import PageHero from "@/components/sections/PageHero";
 import CTASection from "@/components/sections/CTASection";
 import NewsletterForm from "@/components/layout/NewsletterForm";
-import { insightTopics } from "@/data/site";
+import { pillars } from "@/data/site";
+
+const topics: Record<string, string[]> = {
+  "ai-automation": ["Where automation pays off first", "AI agents in real operations", "Keeping AI workflows reliable"],
+  "product-development": ["Scoping an MVP that can grow", "Adding AI to existing products", "Modernising legacy software"],
+  "growth-marketing": ["Generative Engine Optimization (GEO)", "Building predictable B2B pipeline", "Profitable consumer acquisition"],
+};
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -25,34 +31,28 @@ export default function InsightsPage() {
             Practical thinking on <span className="text-gradient">AI, product and growth.</span>
           </>
         }
-        intro="Clear, experience-led guidance for founders and business leaders. Our first articles are being written now. Subscribe to get them when they're published."
+        intro="Practical guidance on AI, product and growth for founders and business leaders, delivered by email."
       />
 
       <section className="section bg-white" aria-labelledby="upcoming-title">
         <div className="container-site">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <h2 id="upcoming-title" className="text-3xl font-medium tracking-tight text-navy-900">
-              Coming soon
-            </h2>
-            <p className="text-sm text-navy-400">Upcoming articles. Topics may change before publication.</p>
-          </div>
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {insightTopics.map((t, i) => (
-              <Reveal as="li" key={t.title} delay={(i % 3) * 70}>
-                <article className="flex h-full flex-col rounded-2xl border border-navy-100 p-7">
-                  <div className="flex items-center justify-between gap-3">
-                    <Link href={`/solutions/${t.pillar}`} className="text-xs font-semibold uppercase tracking-[0.14em] text-electric-600 hover:text-electric-800">
-                      {t.category}
-                    </Link>
-                    <span className="rounded-md bg-mist-100 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-navy-500">Coming soon</span>
-                  </div>
-                  <h3 className="mt-5 text-xl font-medium tracking-tight leading-snug text-navy-900">{t.title}</h3>
-                  <p className="mt-3 flex-1 leading-relaxed text-navy-500">{t.summary}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm text-navy-400">
-                    <Icon name="clock" className="h-4 w-4" />
-                    In progress
-                  </span>
-                </article>
+          <h2 id="upcoming-title" className="text-3xl font-medium tracking-tight text-navy-950">
+            What we write about
+          </h2>
+          <ul className="mt-10 grid border-t border-navy-200 md:grid-cols-3">
+            {pillars.map((p, i) => (
+              <Reveal as="li" key={p.slug} delay={i * 70} className={`border-b border-navy-200 py-8 md:pr-8 ${i > 0 ? "md:border-l md:pl-8" : ""}`}>
+                <span className="font-mono text-xs text-electric-600">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-5 text-2xl font-medium tracking-tight text-navy-950">{p.shortName}</h3>
+                <ul className="mt-4 space-y-2 text-[15px] text-navy-600">
+                  {topics[p.slug].map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+                <Link href={`/solutions/${p.slug}`} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-electric-700">
+                  Explore {p.shortName}
+                  <Icon name="arrow-right" className="h-4 w-4" />
+                </Link>
               </Reveal>
             ))}
           </ul>
