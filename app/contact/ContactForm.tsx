@@ -1,207 +1,217 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Icon from "@/components/ui/Icon";
+import { budgetOptions, company, legacyInterestMap, serviceOptions } from "@/data/site";
+
+type FormState = {
+  name: string;
+  email: string;
+  company: string;
+  website: string;
+  service: string;
+  budget: string;
+  message: string;
+  /** Honeypot: real visitors never see or fill this */
+  fax: string;
+};
+
+const empty: FormState = { name: "", email: "", company: "", website: "", service: "", budget: "", message: "", fax: "" };
+
+const validServices = new Set(serviceOptions.map((o) => o.value));
 
 export default function ContactForm() {
   const searchParams = useSearchParams();
-  
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    interest: "",
-    message: "",
-  });
+  const [form, setForm] = useState<FormState>(empty);
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [error, setError] = useState("");
+  const successRef = useRef<HTMLDivElement>(null);
 
-  // Pre-fill interest from URL parameter
+  // Pre-select a service from ?service= (new) or ?interest= (previous site)
   useEffect(() => {
-    const interestParam = searchParams.get("interest");
-    if (interestParam) {
-      setFormData(prev => ({ ...prev, interest: interestParam }));
-    }
+    const service = searchParams.get("service");
+    const legacy = searchParams.get("interest");
+    const raw = service || legacy || "";
+    const value = validServices.has(raw) ? raw : legacyInterestMap[raw] || "";
+    if (value) setForm((f) => ({ ...f, service: value }));
   }, [searchParams]);
 
-  const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState("");
+  useEffect(() => {
+    if (status === "success") successRef.current?.focus();
+  }, [status]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    setStatus("submitting");
     setError("");
-
     try {
-      const response = await fetch('/api/contacts', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+      const res = await fetch("/api/contacts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
       });
-
-      if (!response.ok) {
-        throw new Error('Failed to submit contact form');
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        // Show validation messages from the API; use a friendly default otherwise
+        throw new Error(res.status === 400 && data.error ? data.error : "Request failed");
       }
-
-      setSubmitted(true);
-      setTimeout(() => {
-        setSubmitted(false);
-        setFormData({
-          name: "",
-          email: "",
-          company: "",
-          interest: "",
-          message: "",
-        });
-      }, 5000);
+      setStatus("success");
+      setForm(empty);
     } catch (err) {
-      console.error('Error submitting contact form:', err);
-      setError('Failed to submit contact form. Please try again.');
-    } finally {
-      setIsSubmitting(false);
+      console.error("Contact form error:", err);
+      setError(
+        err instanceof Error && err.message && err.message !== "Request failed"
+          ? err.message
+          : `We couldn't send your message. Please try again, or email us at ${company.email}.`
+      );
+      setStatus("error");
     }
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  if (status === "success") {
+    return (
+      <div ref={successRef} tabIndex={-1} role="status" className="flex flex-col items-center px-4 py-16 text-center focus:outline-none">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+          <Icon name="check" className="h-7 w-7" strokeWidth={2} />
+        </span>
+        <h2 className="mt-6 text-2xl font-medium tracking-tight text-navy-900">Thank you. We&apos;ve received your message.</h2>
+        <p className="mt-3 max-w-md text-navy-500">
+          A member of our team will review your challenge and get back to you within one business day.
+        </p>
+        <button
+          type="button"
+          onClick={() => setStatus("idle")}
+          className="mt-8 text-sm font-semibold text-electric-600 hover:text-electric-800"
+        >
+          Send another message
+        </button>
+      </div>
+    );
+  }
+
+  const submitting = status === "submitting";
 
   return (
-    <div className="bg-dark-700/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 glass glass-shine">
-      {submitted ? (
-        <div className="text-center py-12">
-          <div className="text-6xl mb-4">✓</div>
-          <h3 className="text-2xl font-bold text-white mb-2">
-            Message Sent!
-          </h3>
-          <p className="text-gray-300">
-            Thank you for reaching out. We&apos;ll get back to you within 24 hours.
-          </p>
+    <form onSubmit={onSubmit} className="space-y-5" aria-describedby="form-note">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="name" className="label">
+            Name <span className="text-electric-600" aria-hidden="true">*</span>
+          </label>
+          <input id="name" name="name" type="text" required autoComplete="name" value={form.name} onChange={onChange} className="field" />
         </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label
-              htmlFor="name"
-              className="block text-sm font-semibold text-white mb-2"
-            >
-              Your Name *
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              required
-              value={formData.name}
-              onChange={handleChange}
-              className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
-            />
-          </div>
+        <div>
+          <label htmlFor="email" className="label">
+            Business email <span className="text-electric-600" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="you@company.com"
+            value={form.email}
+            onChange={onChange}
+            className="field"
+          />
+        </div>
+        <div>
+          <label htmlFor="company" className="label">
+            Company <span className="text-electric-600" aria-hidden="true">*</span>
+          </label>
+          <input id="company" name="company" type="text" required autoComplete="organization" value={form.company} onChange={onChange} className="field" />
+        </div>
+        <div>
+          <label htmlFor="website" className="label">
+            Website <span className="font-normal text-navy-400">(optional)</span>
+          </label>
+          <input
+            id="website"
+            name="website"
+            type="text"
+            inputMode="url"
+            autoComplete="url"
+            placeholder="company.com"
+            value={form.website}
+            onChange={onChange}
+            className="field"
+          />
+        </div>
+        <div>
+          <label htmlFor="service" className="label">
+            Service required <span className="text-electric-600" aria-hidden="true">*</span>
+          </label>
+          <select id="service" name="service" required value={form.service} onChange={onChange} className="field appearance-none bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2336478f' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")" }}>
+            <option value="">Select a service</option>
+            {serviceOptions.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="budget" className="label">
+            Budget range <span className="font-normal text-navy-400">(optional)</span>
+          </label>
+          <select id="budget" name="budget" value={form.budget} onChange={onChange} className="field appearance-none bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2336478f' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")" }}>
+            <option value="">Prefer not to say</option>
+            {budgetOptions.map((b) => (
+              <option key={b} value={b}>
+                {b}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
 
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-semibold text-white mb-2"
-            >
-              Email Address *
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required
-              value={formData.email}
-              onChange={handleChange}
-              className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
-            />
-          </div>
+      <div>
+        <label htmlFor="message" className="label">
+          Your business challenge <span className="text-electric-600" aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          required
+          rows={5}
+          minLength={10}
+          value={form.message}
+          onChange={onChange}
+          placeholder="What are you trying to achieve, and what's getting in the way?"
+          className="field resize-y"
+        />
+      </div>
 
-          <div>
-            <label
-              htmlFor="company"
-              className="block text-sm font-semibold text-white mb-2"
-            >
-              Company / Organization
-            </label>
-            <input
-              type="text"
-              id="company"
-              name="company"
-              value={formData.company}
-              onChange={handleChange}
-              className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
-            />
-          </div>
+      {/* Honeypot field for basic spam protection */}
+      <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor="fax">Leave this field empty</label>
+        <input id="fax" name="fax" type="text" tabIndex={-1} autoComplete="off" value={form.fax} onChange={onChange} />
+      </div>
 
-          <div>
-            <label
-              htmlFor="interest"
-              className="block text-sm font-semibold text-white mb-2"
-            >
-              I&apos;m Interested In *
-            </label>
-            <select
-              id="interest"
-              name="interest"
-              required
-              value={formData.interest}
-              onChange={handleChange}
-              className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white"
-            >
-              <option value="">Select an option</option>
-              <option value="product-development">Product Development</option>
-              <option value="ai-product">AI-Powered Product</option>
-              <option value="product-design">Product Design & UX</option>
-              <option value="growth">Growth & Scaling</option>
-              <option value="co-building">Equity Co-Build</option>
-              <option value="partnership">Partnership</option>
-              <option value="career">Career Opportunities</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-
-          <div>
-            <label
-              htmlFor="message"
-              className="block text-sm font-semibold text-white mb-2"
-            >
-              Message *
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              required
-              rows={6}
-              value={formData.message}
-              onChange={handleChange}
-              placeholder="Tell us about your project or idea..."
-              className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
-            ></textarea>
-          </div>
-
-          {error && (
-            <div className="p-4 bg-red-500/20 border border-red-500 rounded-lg text-red-300 text-sm">
-              {error}
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full px-8 py-4 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-semibold transition-colors text-lg btn-glow disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isSubmitting ? 'Sending...' : 'Send Message'}
-          </button>
-        </form>
+      {status === "error" && (
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {error}
+        </div>
       )}
-    </div>
+
+      <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+        <p id="form-note" className="text-sm text-navy-400">
+          <span aria-hidden="true">*</span> Required. We&apos;ll only use your details to respond to your enquiry.
+        </p>
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-electric-500 to-violet-500 px-7 py-3.5 font-semibold text-white shadow-[0_8px_24px_-8px_rgba(59,100,255,0.65)] transition hover:bg-electric-600 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {submitting ? "Sending…" : "Send message"}
+          {!submitting && <Icon name="arrow-right" className="h-4 w-4" />}
+        </button>
+      </div>
+    </form>
   );
 }

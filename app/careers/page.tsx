@@ -70,22 +70,22 @@ export default function CareersPage() {
     <div className="bg-dark-900">
       {/* Hero Section */}
       <section className="bg-dark-pattern py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
+        <div className="container-site text-center">
+          <h1 className="text-4xl md:text-5xl font-semibold text-white mb-6">
             Join <span className="gradient-text">Ideasphere</span>
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
             Ship real products, work with cutting-edge tech, and grow your craft at
-            a product studio that values speed, quality, and outcomes.
+            an AI-powered business transformation and growth studio that values quality, ownership and outcomes.
           </p>
         </div>
       </section>
 
       {/* Why Join Us */}
       <section className="py-16 bg-dark-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-site">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
               Why Join Ideasphere?
             </h2>
           </div>
@@ -124,10 +124,9 @@ export default function CareersPage() {
             ].map((benefit, idx) => (
               <div
                 key={idx}
-                className="bg-gradient-to-br from-dark-700 to-dark-800 p-6 rounded-xl border border-gray-700 hover:border-primary-500 transition-all"
+                className="bg-gradient-to-br from-dark-700 to-dark-800 p-6 rounded-xl border border-white/10 hover:border-primary-500 transition-all"
               >
-                <div className="text-4xl mb-3">{benefit.icon}</div>
-                <h3 className="text-xl font-bold text-white mb-2">
+                <h3 className="text-xl font-medium tracking-tight text-white mb-2">
                   {benefit.title}
                 </h3>
                 <p className="text-gray-300">{benefit.desc}</p>
@@ -139,9 +138,9 @@ export default function CareersPage() {
 
       {/* Open Positions */}
       <section className="py-16 bg-dark-pattern">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-site">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
               Open Positions
             </h2>
             <p className="text-lg text-gray-300">
@@ -152,21 +151,21 @@ export default function CareersPage() {
             {careers.map((job) => (
               <div
                 key={job.id}
-                className="bg-dark-700/50 backdrop-blur-sm rounded-xl p-8 shadow-sm hover:shadow-lg border border-gray-700 hover:border-primary-500 transition-all glass glass-hover glass-shine"
+                className="bg-dark-700/50 backdrop-blur-sm rounded-xl p-8 shadow-sm hover:shadow-lg border border-white/10 hover:border-primary-500 transition-all glass glass-hover glass-shine"
               >
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                   <div>
-                    <h3 className="text-2xl font-bold text-white mb-2">
+                    <h3 className="text-2xl font-medium tracking-tight text-white mb-2">
                       {job.title}
                     </h3>
                     <div className="flex flex-wrap gap-3 text-sm">
                       <span className="px-3 py-1 bg-primary-500/20 text-primary-400 border border-primary-500/50 rounded-full font-semibold">
                         {job.type}
                       </span>
-                      <span className="px-3 py-1 bg-gray-700 text-gray-300 rounded-full">
+                      <span className="px-3 py-1 bg-white/10 text-gray-300 rounded-full">
                         📍 {job.location}
                       </span>
-                      <span className="px-3 py-1 bg-gray-700 text-gray-300 rounded-full">
+                      <span className="px-3 py-1 bg-white/10 text-gray-300 rounded-full">
                         {job.department}
                       </span>
                     </div>
@@ -204,9 +203,9 @@ export default function CareersPage() {
 
       {/* Internship Programs */}
       <section id="internships" className="py-16 bg-dark-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-site">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
               Internship Programs
             </h2>
             <p className="text-lg text-gray-300">
@@ -217,9 +216,9 @@ export default function CareersPage() {
             {internships.map((program) => (
               <div
                 key={program.id}
-                className="bg-gradient-to-br from-primary-500/20 to-accent-500/20 rounded-xl p-8 border border-gray-700"
+                className="bg-gradient-to-br from-primary-500/20 to-accent-500/20 rounded-xl p-8 border border-white/10"
               >
-                <h3 className="text-2xl font-bold text-white mb-3">
+                <h3 className="text-2xl font-medium tracking-tight text-white mb-3">
                   {program.program}
                 </h3>
                 <div className="text-primary-400 font-semibold mb-4">
@@ -264,7 +263,7 @@ export default function CareersPage() {
       <section id="application-form" className="py-16 bg-dark-pattern">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
               Apply Now
             </h2>
             <p className="text-lg text-gray-300">
@@ -272,11 +271,11 @@ export default function CareersPage() {
             </p>
           </div>
 
-            <div className="bg-dark-700/50 backdrop-blur-sm rounded-xl shadow-lg p-8 border border-gray-700 glass glass-shine">
+            <div className="bg-dark-700/50 backdrop-blur-sm rounded-xl shadow-lg p-8 border border-white/10 glass glass-shine">
             {submitted ? (
               <div className="text-center py-12">
                 <div className="text-6xl mb-4">✓</div>
-                <h3 className="text-2xl font-bold text-white mb-2">
+                <h3 className="text-2xl font-medium tracking-tight text-white mb-2">
                   Application Submitted!
                 </h3>
                 <p className="text-gray-300">
@@ -300,7 +299,7 @@ export default function CareersPage() {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
+                    className="w-full px-4 py-3 bg-dark-800 border border-white/15 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
                   />
                 </div>
 
@@ -319,7 +318,7 @@ export default function CareersPage() {
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
+                      className="w-full px-4 py-3 bg-dark-800 border border-white/15 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
                     />
                   </div>
                   <div>
@@ -335,7 +334,7 @@ export default function CareersPage() {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
+                      className="w-full px-4 py-3 bg-dark-800 border border-white/15 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
                     />
                   </div>
                 </div>
@@ -353,7 +352,7 @@ export default function CareersPage() {
                     required
                     value={formData.position}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white"
+                    className="w-full px-4 py-3 bg-dark-800 border border-white/15 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white"
                   >
                     <option value="">Select a position or program</option>
                     <optgroup label="Full-time Positions">
@@ -388,7 +387,7 @@ export default function CareersPage() {
                     value={formData.resume}
                     onChange={handleChange}
                     placeholder="https://"
-                    className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
+                    className="w-full px-4 py-3 bg-dark-800 border border-white/15 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
                   />
                 </div>
 
@@ -407,7 +406,7 @@ export default function CareersPage() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Why are you interested in Ideasphere? What makes you a great fit?"
-                    className="w-full px-4 py-3 bg-dark-800 border border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
+                    className="w-full px-4 py-3 bg-dark-800 border border-white/15 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-white placeholder-gray-400"
                   ></textarea>
                 </div>
 

@@ -1,6 +1,6 @@
 # Ideasphere Website
 
-A modern, professional website for Ideasphere Knowledge Partner Pvt Ltd - a Venture Transformation Studio helping build next-generation, impact-driven businesses.
+Website for Ideasphere Knowledge Partner Pvt Ltd, an AI-powered business transformation and growth studio (AI. Build. Automate. Grow.).
 
 ## Tech Stack
 
@@ -28,32 +28,26 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## Project Structure
 
 ```
-├── app/                  # Next.js App Router pages
-│   ├── page.tsx         # Home page
-│   ├── about/           # About page
-│   ├── services/        # Services page
-│   ├── products/        # Products page
-│   ├── how-we-work/     # How We Work page
-│   ├── impact/          # Case Studies page
-│   ├── careers/         # Careers page
-│   └── contact/         # Contact page
-├── components/          # Reusable React components
-│   ├── layout/         # Layout components (Navbar, Footer)
-│   └── ui/             # UI components
-├── data/               # Dummy data files
-└── public/             # Static assets
+├── app/
+│   ├── page.tsx                 # Home
+│   ├── solutions/               # Solutions overview + /solutions/[slug] pillar pages
+│   ├── industries/ work/ about/ how-we-work/ insights/ contact/ careers/
+│   ├── api/                     # contacts, newsletter, applications (Postgres via DATABASE_URL)
+│   └── sitemap.ts robots.ts opengraph-image.tsx icon.svg
+├── components/
+│   ├── layout/                  # Navbar, Footer, NewsletterForm
+│   ├── sections/                # PageHero, CTASection, ProcessSteps, WorkCard
+│   ├── ui/                      # Button, Icon, Reveal, SectionHeading, FAQ, Breadcrumbs, JsonLd, Logo
+│   └── visuals/                 # Code-drawn hero and pillar visuals (no image assets)
+├── data/site.ts                 # All site copy: pillars, industries, work, FAQs, form options
+└── lib/seo.ts                   # Page metadata + schema.org JSON-LD helpers
 ```
 
-## Pages
+Content lives in `data/site.ts`. Items that need business input are marked
+`TODO(content)` or `placeholder: true`. Do not add unverified clients, metrics or testimonials.
 
-- **Home**: Hero section, services overview, products showcase, process flow
-- **About**: Company information and mission
-- **Services**: Detailed capabilities and offerings
-- **Products**: Portfolio of internal products and platforms
-- **How We Work**: 5-step methodology visualization
-- **Impact**: Case studies and success stories
-- **Careers**: Job openings and internship programs
-- **Contact**: Contact form and company details
+Old URLs `/services`, `/products` and `/impact` permanently redirect to `/solutions` and `/work` (see `next.config.ts`).
+Set `NEXT_PUBLIC_SITE_URL` to override the canonical site URL (defaults to https://www.ideasphere.co.in).
 
 ## Development
 
